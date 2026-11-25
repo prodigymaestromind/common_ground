@@ -10,7 +10,8 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'publi
 const write = (name, text) => { fs.writeFileSync(path.join(PUB, name), text); console.log('wrote', name) }
 
 write('favicon.svg', bridgeSvg())
-write('favicon-christmas.svg', bridgeSvg({ christmas: true }))
+write('favicon-christmas.svg', bridgeSvg({ theme: 'christmas' }))
+write('favicon-thanksgiving.svg', bridgeSvg({ theme: 'thanksgiving' }))
 // Home screen icons: square (phones round the corners), always the regular logo,
 // because a phone keeps the icon it saved and never updates it.
 fs.writeFileSync('/tmp/cg-icon-square.svg', bridgeSvg({ round: false }))

@@ -21,6 +21,7 @@ const empty = {
   posted: [], // events created in the app
   keepInTouch: {}, // studentId -> { status: 'asked' | 'connected', shared: [] }
   blocked: [],
+  effects: true, // holiday snow / leaves on Home
 }
 
 function load() {
@@ -65,6 +66,8 @@ function reducer(state, a) {
       return { ...state, user: { ...state.user, showCounts: a.value }, posted: state.posted.map((e) => ({ ...e, hideCount: !a.value })) }
     case 'TIP_SEEN':
       return { ...state, tips: { ...state.tips, [a.key]: true } }
+    case 'EFFECTS':
+      return { ...state, effects: a.value }
     case 'TIPS_RESET': // "Show the tips again" on the How it works page
       return { ...state, tips: {} }
     case 'WELCOMED':
@@ -122,7 +125,7 @@ function reducer(state, a) {
       return { ...state, chats }
     }
     case 'SIGN_OUT':
-      return { ...empty, tips: state.tips, welcomed: true }
+      return { ...empty, tips: state.tips, welcomed: true, effects: state.effects }
     case 'RESET':
       return { ...empty }
     default:

@@ -68,6 +68,15 @@ export default function Profile() {
         ))}
       </div>
 
+      <h2 className="section-title">Look</h2>
+      <label className="toggle-row card">
+        <div>
+          <strong>Holiday effects</strong>
+          <span>Snow at Christmas, falling leaves at Thanksgiving, on the Home screen.</span>
+        </div>
+        <input type="checkbox" className="switch" checked={state.effects !== false} onChange={(e) => dispatch({ type: 'EFFECTS', value: e.target.checked })} />
+      </label>
+
       <h2 className="section-title">Privacy</h2>
       <ul className="privacy">
         <li>Only your first name + interests are ever shown, and only at events where you turn on “open to company.”</li>

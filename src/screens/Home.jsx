@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { CircleHelp, Compass, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
 import { studentById } from '../demo'
-import { Avatar, Cover, GoingCount, LiveDot, Logo, SaveButton, SignInButton, Snow } from '../components'
+import { Avatar, Cover, GoingCount, HolidayEffects, LiveDot, Logo, SaveButton, SignInButton } from '../components'
+import { currentTheme, isThanksgivingWeek } from '../brandArt'
 import { useNav } from '../nav'
 import { useNow } from '../hooks'
 import { useStore } from '../store'
@@ -49,7 +50,7 @@ export default function Home() {
 
   return (
     <div className="screen screen-wide home-screen">
-      <Snow />
+      <HolidayEffects on={state.effects !== false} />
       <header className="home-head">
         <Logo />
         <div className="head-actions">
@@ -62,6 +63,9 @@ export default function Home() {
           ) : <SignInButton />}
         </div>
       </header>
+      {currentTheme() === 'thanksgiving' && isThanksgivingWeek() && (
+        <div className="holiday-banner">🦃 <strong>Happy Thanksgiving!</strong> Campus is closed Thu–Fri.</div>
+      )}
       <div className="greeting">
         <h1>{user ? `Discover, ${user.name}` : 'Discover'}</h1>
       </div>
@@ -133,7 +137,7 @@ function BoardCard({ event, tall, now }) {
           </div>
           <div className="pin-shade">
             <strong>{event.title}</strong>
-            <span>{live ? 'Happening now' : ended ? `${endedWord(event, now)} ${fmtTime(event.endAt)}` : fmtTime(event.startAt)} · {event.place.split(',')[0]}</span>
+            <span>{event.allDay ? 'All day' : live ? 'Happening now' : ended ? `${endedWord(event, now)} ${fmtTime(event.endAt)}` : fmtTime(event.startAt)} · {event.place.split(',')[0]}</span>
           </div>
         </Cover>
       </button>

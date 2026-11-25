@@ -99,7 +99,7 @@ const PLACE_WORDS = [
 ]
 const ONLINE = /zoom|virtual|online|webinar|microsoft teams|on24\.com|teams\.microsoft/i
 const VAGUE = /^(tba|tbd|register|click|link|see description)/i
-const ON_CAMPUS = /hall\b|room\b|center\b|sacramento state|sac state|6000 j|gallery|amphitheater|tea room|clubhouse|guy west|arboretum|stadium|field\b|lab\b|studio|suite|lounge|garden|corp yard|auto shop/i
+const ON_CAMPUS = /dining commons|servery|hall\b|room\b|center\b|sacramento state|sac state|6000 j|gallery|amphitheater|tea room|clubhouse|guy west|arboretum|stadium|field\b|lab\b|studio|suite|lounge|garden|corp yard|auto shop/i
 function whereIs(e) {
   const full = noTags(e.location)
   const first = full.split('\n')[0].trim()
@@ -107,6 +107,7 @@ function whereIs(e) {
   if (placeId) return { place: first, placeId }
   if (ONLINE.test(full) || (!full && ONLINE.test(`${e.title} ${noTags(e.body).slice(0, 400)}`))) return { place: 'Online', online: true }
   if (!full || VAGUE.test(first)) return { place: 'See the official page', noPlace: true }
+  if (/golden 1 center/i.test(full)) return { place: first, offCampus: true } // e.g. commencement downtown
   if (ON_CAMPUS.test(full)) return { place: first }
   return { place: full.split('\n').slice(0, 2).join(', '), offCampus: true }
 }
@@ -184,7 +185,7 @@ for (const e of readFeed()) {
   kept.push({
     id: hand.id || `t${e.id}`,
     ...(where.placeId ? { placeId: where.placeId } : {}),
-    title: e.title, host: hostOf(e.category), interest, emoji: EMOJI[interest],
+    title: e.title.replace(/^\[[^\]]*\]\s*/, ''), host: hostOf(e.category), interest, emoji: EMOJI[interest],
     startAt: e.allDay ? iso(startDay, '000000') : iso(e.start), endAt: e.allDay ? iso(endDay, '235900') : iso(e.end || e.start),
     ...(e.allDay ? { allDay: true } : {}),
     place: where.place, ...(where.online ? { online: true } : {}), ...(where.offCampus ? { offCampus: true } : {}),

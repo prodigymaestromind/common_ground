@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"><rect width="150" height="150" rx="32" fill="#0b5a3e"/><circle cx="24" cy="24" r="9" fill="#e8893a"/>
+<g fill="#e8893a"><ellipse cx="62" cy="18" rx="3.5" ry="2" transform="rotate(30 62 18)"/><ellipse cx="128" cy="30" rx="3.5" ry="2" transform="rotate(-20 128 30)"/><ellipse cx="88" cy="40" rx="3" ry="1.8" transform="rotate(50 88 40)"/></g>
+<g fill="#c9483a"><ellipse cx="100" cy="16" rx="3.5" ry="2" transform="rotate(-35 100 16)"/><ellipse cx="18" cy="52" rx="3" ry="1.8" transform="rotate(20 18 52)"/></g>
+<g fill="#c9a643"><ellipse cx="140" cy="54" rx="3" ry="1.8" transform="rotate(40 140 54)"/><ellipse cx="72" cy="62" rx="3" ry="1.8" transform="rotate(-25 72 62)"/></g><path d="M0 100 H150 V118 Q150 150 118 150 H32 Q0 150 0 118 Z" fill="#3d7f9e"/>
+<path d="M30 126 Q38 121 46 126 T62 126 M88 126 Q96 121 104 126 T120 126" fill="none" stroke="#8cc2d6" stroke-width="2" stroke-linecap="round"/><path d="M30 70 Q36 56 40 32 Q75 128 110 32 Q114 56 120 70" fill="none" stroke="#c9a643" stroke-width="2.5"/>
+<path d="M50 55 V93 M60 71 V93 M70 79 V93 M80 79 V93 M90 71 V93 M100 55 V93" stroke="#c9a643" stroke-width="1.5"/><rect x="35" y="28" width="4" height="84" fill="#c9a643"/><rect x="41" y="28" width="4" height="84" fill="#c9a643"/>
+<rect x="105" y="28" width="4" height="84" fill="#c9a643"/><rect x="111" y="28" width="4" height="84" fill="#c9a643"/>
+<rect x="35" y="40" width="10" height="3" fill="#c9a643"/><rect x="35" y="62" width="10" height="3" fill="#c9a643"/>
+<rect x="105" y="40" width="10" height="3" fill="#c9a643"/><rect x="105" y="62" width="10" height="3" fill="#c9a643"/><rect x="24" y="93" width="102" height="5" fill="#c9a643"/><circle cx="14" cy="78" r="14" fill="#e8893a"/><circle cx="24" cy="86" r="11" fill="#c9483a"/>
+<circle cx="136" cy="78" r="14" fill="#c9a643"/><circle cx="126" cy="86" r="11" fill="#e8893a"/><path d="M0 92 Q14 88 28 96 L28 100 H0 Z M150 92 Q136 88 122 96 L122 100 H150 Z" fill="#8a5a2a"/></svg>

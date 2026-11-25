@@ -18,7 +18,7 @@ const BASICS = [
 
 export default function Help() {
   const nav = useNav()
-  const { dispatch, showToast } = useStore()
+  const { state, dispatch, showToast } = useStore()
   return (
     <div className="screen help">
       <TopBar title="How it works" />
@@ -45,6 +45,13 @@ export default function Help() {
         <li>Everything you do stays on this device. Nothing is sent anywhere yet.</li>
       </ul>
 
+      <label className="toggle-row card">
+        <div>
+          <strong>Holiday effects</strong>
+          <span>Snow at Christmas, falling leaves at Thanksgiving, on the Home screen.</span>
+        </div>
+        <input type="checkbox" className="switch" checked={state.effects !== false} onChange={(e) => dispatch({ type: 'EFFECTS', value: e.target.checked })} />
+      </label>
       <button className="btn btn-outline" onClick={() => { dispatch({ type: 'TIPS_RESET' }); showToast('Tips are back on. They show the first time you use each feature.') }}><RotateCcw size={16} /> Show the tips again</button>
       <button className="btn btn-outline" onClick={nav.feedback}><MessageSquareHeart size={16} /> Give feedback</button>
       <p className="version-tag">Common Ground v{APP_VERSION} · {CREDIT}</p>
