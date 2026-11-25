@@ -29,6 +29,7 @@ const decode = (s = '') => s
   .replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1')
   .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))) // emoji like &#x1F680;
 const noTags = (s = '') => s.replace(/<br\s*\/?>|<\/p>|<\/li>|<\/h\d>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim()
 
 function readFeed() {
@@ -149,12 +150,13 @@ function fullOf(e) {
   return noTags(e.body).split('\n')
     .filter((l) => !/^(cost|event type|short description|event image)\s*:/i.test(l))
     .map((l) => l.replace(/https?:\/\/\S+/g, '').replace(/[\u200b\ufeff]/g, '').replace(/^Link:\s*/i, '').replace(/BUY TICKETS\s*>*/gi, '').replace(/[ \t]+/g, ' ').trim())
-    .filter(Boolean).join('\n')
+    .map((l) => l.replace(/\s+\*$/, '')) // stray bullet stars at the end of a line
+    .filter((l) => l && l !== '*').join('\n')
 }
 
 function descOf(e) {
   let text = noTags(e.body).split('\n').filter((l) => !/^(cost|event type|short description|event image|contact (name|email|phone)|registration|more info(rmation)?)\s*:/i.test(l))
-    .map((l) => l.replace(/BUY TICKETS\s*>*/gi, '').trim()).filter(Boolean)
+    .map((l) => l.replace(/BUY TICKETS\s*>*/gi, '').replace(/\s+\*$/, '').trim()).filter((l) => l && l !== '*')
     // "DROP IN" style headings become "Drop in:", and lines get a full stop so they don't run together
     .map((l) => (/^[A-Z][A-Z &'-]{2,28}$/.test(l) ? `${l[0]}${l.slice(1).toLowerCase()}:` : /[.!?:,;]$/.test(l) ? l : `${l}.`)).join(' ')
   text = text.replace(/https?:\/\/\S+/g, '').replace(/[\u200b\ufeff]/g, '').replace(/\bLink:\s*/g, '').replace(/BUY TICKETS\s*>*/gi, '')
@@ -185,11 +187,11 @@ for (const e of readFeed()) {
   kept.push({
     id: hand.id || `t${e.id}`,
     ...(where.placeId ? { placeId: where.placeId } : {}),
-    title: e.title.replace(/^\[[^\]]*\]\s*/, ''), host: hostOf(e.category), interest, emoji: EMOJI[interest],
+    title: e.title.replace(/^\[[^\]]*\]\s*/, '').trim(), host: hostOf(e.category), interest, emoji: EMOJI[interest],
     startAt: e.allDay ? iso(startDay, '000000') : iso(e.start), endAt: e.allDay ? iso(endDay, '235900') : iso(e.end || e.start),
     ...(e.allDay ? { allDay: true } : {}),
     place: where.place, ...(where.online ? { online: true } : {}), ...(where.offCampus ? { offCampus: true } : {}),
-    cost: costOf(e.cost), desc: descOf(e), ...(fullOf(e).length > descOf(e).length + 60 ? { more: fullOf(e) } : {}), soloFriendly: false,
+    cost: costOf(e.cost), desc: descOf(e).trim(), ...(fullOf(e).length > descOf(e).length + 15 ? { more: fullOf(e) } : {}), soloFriendly: false,
     source: 'Sac State Events', link: e.link, ...(e.image ? { image: e.image } : {}),
     ...hand, // hand-written details win
     _key: `${e.title}|${where.place}|${e.start.slice(9)}|${e.end.slice(9)}`, _day: startDay, _endDay: endDay,

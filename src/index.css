@@ -670,3 +670,9 @@ a.btn { text-decoration: none; }
 .leaves span { border-radius: 70% 0; opacity: 0.9; animation-name: leaffall; }
 @keyframes leaffall { 0% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(115px) translateX(16px) rotate(160deg); } 100% { transform: translateY(230px) translateX(-6px) rotate(320deg); opacity: 0; } }
 .holiday-banner { background: #fbefe2; color: #8a4a12; border: 1px solid #f0d2b0; border-radius: 14px; padding: 10px 14px; font-size: 14.5px; margin: 6px 0 2px; }
+/* v1.10.0: Add to Home Screen card */
+.install-card { border-color: var(--green); }
+.install-card > div { gap: 3px; }
+.install-card span { line-height: 1.45; }
+.install-ico { border-radius: 10px; flex-shrink: 0; }
+.share-ico { vertical-align: -3px; color: #0a84ff; }

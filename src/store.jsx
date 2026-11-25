@@ -22,6 +22,8 @@ const empty = {
   keepInTouch: {}, // studentId -> { status: 'asked' | 'connected', shared: [] }
   blocked: [],
   effects: true, // holiday snow / leaves on Home
+  installDismissed: 0, // when the Add to Home Screen card was closed
+  installed: false,
 }
 
 function load() {
@@ -66,6 +68,10 @@ function reducer(state, a) {
       return { ...state, user: { ...state.user, showCounts: a.value }, posted: state.posted.map((e) => ({ ...e, hideCount: !a.value })) }
     case 'TIP_SEEN':
       return { ...state, tips: { ...state.tips, [a.key]: true } }
+    case 'INSTALL_DISMISS':
+      return { ...state, installDismissed: a.at }
+    case 'INSTALLED':
+      return { ...state, installed: true }
     case 'EFFECTS':
       return { ...state, effects: a.value }
     case 'TIPS_RESET': // "Show the tips again" on the How it works page
@@ -125,7 +131,7 @@ function reducer(state, a) {
       return { ...state, chats }
     }
     case 'SIGN_OUT':
-      return { ...empty, tips: state.tips, welcomed: true, effects: state.effects }
+      return { ...empty, tips: state.tips, welcomed: true, effects: state.effects, installDismissed: state.installDismissed, installed: state.installed }
     case 'RESET':
       return { ...empty }
     default:

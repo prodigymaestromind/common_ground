@@ -9,6 +9,8 @@ import Home from './screens/Home'
 import PlaceMap from './screens/PlaceMap'
 import Posted from './screens/Posted'
 import { FeedbackNudge, FeedbackSheet } from './screens/Feedback'
+import { InstallPrompt } from './install'
+import { useInstallPrompt } from './installCore'
 import Explore from './screens/Explore'
 import EventDetail from './screens/EventDetail'
 import WhoIsHere from './screens/WhoIsHere'
@@ -55,6 +57,7 @@ function ScreenFor({ item }) {
 
 function Shell() {
   const { state, toast, hideToast } = useStore()
+  const installPrompt = useInstallPrompt()
   const [stack, setStack] = useState(() => [entry('home')])
   const [fbOpen, setFbOpen] = useState(false)
   const scroller = useRef(null)
@@ -179,7 +182,8 @@ function Shell() {
                 <ScreenFor key={panel.id} item={panel} />
               </aside>
             )}
-            {atRoot && <FeedbackNudge onOpen={nav.feedback} />}
+            {/* only one card at a time: Add to Home Screen first, then the feedback ask */}
+            {atRoot && (installPrompt.show ? <InstallPrompt prompt={installPrompt} /> : <FeedbackNudge onOpen={nav.feedback} />)}
           </>
         )}
         <FeedbackSheet open={fbOpen} onClose={() => setFbOpen(false)} />

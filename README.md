@@ -46,6 +46,7 @@ Our interviews with Sac State students turned up three things:
 The logo is a bridge over the river (inspired by the Guy West Bridge): people meeting halfway. It's drawn once in `src/brandArt.js`.
 Holiday looks switch on and off by date: Thanksgiving (Nov 15 to Thanksgiving Day: autumn trees, falling leaves, a Thanksgiving-week greeting) and Christmas (the day after Thanksgiving to Jan 1: lights, snow). Anyone can turn the snow and leaves off under "Holiday effects" in Profile or How it works. Preview a look any day with `?theme=thanksgiving`, `?theme=christmas` or `?theme=none` at the end of the address.
 Saving the site to a phone's Home Screen gives the bridge icon and opens it full screen like an app.
+On phones, a small card offers "Add to Home Screen" (iPhone steps, or a one-tap Install button on Android) after someone's first Save / I'm going, or after a minute of browsing. Closing it hides it for 3 weeks; the same steps are on the How it works page.
 After changing the drawing, run `npm run icons` to remake the files in `public/` (needs `rsvg-convert`).
 
 ## Run locally

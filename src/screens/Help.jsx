@@ -4,6 +4,8 @@ import { TopBar } from '../components'
 import { useNav } from '../nav'
 import { useStore } from '../store'
 import { TIPS } from '../tips'
+import { InstallSteps } from '../install'
+import { isInstalled, useInstallPrompt } from '../installCore'
 import { EVENTS_UPDATED } from '../realEvents'
 import { APP_VERSION, CREDIT } from '../version'
 import { fullDate } from '../utils'
@@ -19,6 +21,7 @@ const BASICS = [
 export default function Help() {
   const nav = useNav()
   const { state, dispatch, showToast } = useStore()
+  const prompt = useInstallPrompt()
   return (
     <div className="screen help">
       <TopBar title="How it works" />
@@ -36,6 +39,21 @@ export default function Help() {
         {Object.entries(TIPS).map(([key, t]) => (
           <div key={key} className="card help-row"><span className="help-icon">{t.icon}</span><div><strong>{t.title}</strong>{t.lines.map((l) => <p key={l}>{l}</p>)}</div></div>
         ))}
+      </div>
+
+      <h2 className="section-title">Add to Home Screen</h2>
+      <div className="card help-row">
+        <img src={`${import.meta.env.BASE_URL}apple-touch-icon.png`} alt="" width="36" height="36" className="install-ico" />
+        <div>
+          {isInstalled() ? <p>You're using the Home Screen app. ✓</p> : (
+            <>
+              <p>Open Common Ground like an app, full screen, right from your phone.</p>
+              <p><strong>iPhone (Safari):</strong> tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>
+              <p><strong>Android (Chrome):</strong> tap the menu <b>⋮</b>, then <b>Add to Home screen</b> or <b>Install app</b>.</p>
+              {prompt.canInstall && <InstallSteps canInstall install={prompt.install} />}
+            </>
+          )}
+        </div>
       </div>
 
       <h2 className="section-title">What's real and what's a demo</h2>

@@ -4,6 +4,13 @@ import './index.css'
 import App from './App.jsx'
 import { currentTheme } from './brandArt'
 
+// Android Chrome: keep the "install" event so the app can show its own Install button later
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault()
+  window.__cgInstallEvent = e
+  window.dispatchEvent(new Event('cg-install-ready'))
+})
+
 // Browser tab icon: the holiday bridge during Thanksgiving and Christmas
 const theme = currentTheme()
 if (theme) {
