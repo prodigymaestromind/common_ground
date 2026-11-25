@@ -650,3 +650,19 @@ a.btn { text-decoration: none; }
 /* ---------- v1.7.1: Read more ---------- */
 .desc-full { white-space: pre-line; }
 .read-more { align-self: flex-start; margin-top: -6px; padding: 4px 0; }
+
+/* ---------- v1.8.0: bridge logo + Christmas snow ---------- */
+.logo-img { border-radius: 22%; flex-shrink: 0; display: block; }
+.home-screen { position: relative; isolation: isolate; } /* snow sits behind the content */
+.snow { position: absolute; inset: 0 0 auto 0; height: 220px; overflow: hidden; pointer-events: none; z-index: -1; }
+.snow span { position: absolute; top: -10px; border-radius: 50%; background: #b9d9cc; opacity: 0.8; animation: snowfall linear infinite; }
+@keyframes snowfall { to { transform: translateY(230px) translateX(14px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+/* Easter egg: tap the logo */
+.logo { position: relative; }
+.logo-btn { padding: 0; border: 0; background: none; cursor: pointer; display: block; border-radius: 22%; }
+.logo-btn:active .logo-img { transform: scale(0.9); }
+.logo-img { transition: transform 0.15s; }
+.logo-hi { position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; background: var(--green); color: #fff; font-size: 14px; font-weight: 700; padding: 7px 12px; border-radius: 14px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.18); animation: hi-pop 0.25s ease-out; pointer-events: none; }
+.logo-hi::before { content: ''; position: absolute; top: -6px; left: 10px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--green); }
+@keyframes hi-pop { from { transform: scale(0.6) translateY(-4px); opacity: 0; } to { transform: none; opacity: 1; } }

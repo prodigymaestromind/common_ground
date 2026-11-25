@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CircleHelp, Compass, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
 import { studentById } from '../demo'
-import { Avatar, Cover, GoingCount, LiveDot, Logo, SaveButton, SignInButton } from '../components'
+import { Avatar, Cover, GoingCount, LiveDot, Logo, SaveButton, SignInButton, Snow } from '../components'
 import { useNav } from '../nav'
 import { useNow } from '../hooks'
 import { useStore } from '../store'
@@ -48,7 +48,8 @@ export default function Home() {
   }[filter]
 
   return (
-    <div className="screen screen-wide">
+    <div className="screen screen-wide home-screen">
+      <Snow />
       <header className="home-head">
         <Logo />
         <div className="head-actions">

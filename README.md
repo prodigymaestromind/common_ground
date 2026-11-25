@@ -41,6 +41,13 @@ Our interviews with Sac State students turned up three things:
 - `EVENTS_UPDATED` in `src/realEvents.js`: the date shown in the app as "events updated". The refresh script sets it.
 - Version: bump `"version"` in `package.json` (shown in the app). Patch = fixes, minor = new feature, major = relaunch.
 
+## Logo and app icon
+
+The logo is a bridge over the river (inspired by the Guy West Bridge): people meeting halfway. It's drawn once in `src/brandArt.js`.
+From December 1 to January 1 the app shows a Christmas version (lights, snow) and light snow on Home, then switches back on its own.
+Saving the site to a phone's Home Screen gives the bridge icon and opens it full screen like an app.
+After changing the drawing, run `npm run icons` to remake the files in `public/` (needs `rsvg-convert`).
+
 ## Run locally
 ```
 npm install

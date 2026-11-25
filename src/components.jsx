@@ -1,3 +1,4 @@
+import { bridgeDataUri, isChristmas } from './brandArt'
 // Small shared UI pieces. (Hooks live in hooks.jsx, navigation in nav.js.)
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, Clock, MapPin, Monitor, Users, CheckCircle2, AlertTriangle, CalendarPlus, Sparkles, Check, Bookmark, BookmarkCheck } from 'lucide-react'
@@ -8,15 +9,43 @@ import { useNav } from './nav'
 import { useStore } from './store'
 import { fmtRange, costLabel, fitCheck, isLive, isPast, initials, showGoing, endedWord, whenLabel } from './utils'
 
-export function Logo({ size = 28, light = false }) {
+// The bridge logo. In December it switches to the Christmas version on its own.
+// Easter egg: tap the logo and it says hi.
+// Each tap shows the next line. In December the first one is festive.
+const HELLOS = ['Hello there 👋', "Stop poking the bridge 😤", "Okay okay, I'm awake", 'Go to an event, you\'ll thank me later', 'Made by Prodigy ✌️']
+export function Logo({ size = 30, light = false }) {
+  const [hello, setHello] = useState(null)
+  const taps = useRef(0)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const sayHi = () => {
+    const lines = isChristmas() ? ['Ho ho ho! 🎄', ...HELLOS] : HELLOS
+    setHello(lines[taps.current % lines.length])
+    taps.current += 1
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setHello(null), 1800)
+  }
   return (
     <span className="logo" style={{ color: light ? '#fff' : 'var(--green)' }}>
-      <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="12" cy="16" r="9" fill="none" stroke="currentColor" strokeWidth="3" />
-        <circle cx="20" cy="16" r="9" fill="none" stroke="var(--gold)" strokeWidth="3" />
-      </svg>
+      <button type="button" className="logo-btn" onClick={sayHi} aria-label="Common Ground logo">
+        <img src={bridgeDataUri({ christmas: isChristmas() })} width={size} height={size} alt="" className="logo-img" />
+      </button>
       <span>Common Ground</span>
+      {hello && <span key={hello} className="logo-hi" role="status">{hello}</span>}
     </span>
+  )
+}
+
+// Light snow at the top of the Home screen in December (off for people who turn motion off).
+const FLAKES = Array.from({ length: 18 }, (_, i) => ({ left: (i * 37) % 100, delay: (i * 1.7) % 9, size: 3 + (i % 3), dur: 7 + (i % 5) }))
+export function Snow() {
+  if (!isChristmas()) return null
+  return (
+    <div className="snow" aria-hidden="true">
+      {FLAKES.map((f, i) => (
+        <span key={i} style={{ left: `${f.left}%`, width: f.size, height: f.size, animationDelay: `-${f.delay}s`, animationDuration: `${f.dur}s` }} />
+      ))}
+    </div>
   )
 }
 
