@@ -342,7 +342,7 @@ export function Spotlight({ tipKey, el, onDone }) {
   } else if (hole) {
     // phones: card at the bottom, or at the top when the highlighted thing is low on the screen
     const roomBelow = view.h - (hole.top + hole.height)
-    if (roomBelow < cardH + 24 && hole.top > roomBelow) cardStyle = { top: 'calc(10px + env(safe-area-inset-top))', bottom: 'auto' }
+    if (roomBelow < cardH + 24 && hole.top > roomBelow) cardStyle = { top: 'calc(10px + var(--sat))', bottom: 'auto' }
   }
 
   return (

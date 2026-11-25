@@ -1,6 +1,6 @@
 // Home: a photo board of events. "Happening now" comes first.
 import { useEffect, useRef, useState } from 'react'
-import { CircleHelp, Compass, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
+import { CircleHelp, Compass, Leaf, Snowflake, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
 import { studentById } from '../demo'
 import { Avatar, Cover, GoingCount, HolidayEffects, LiveDot, Logo, SaveButton, SignInButton } from '../components'
 import { currentTheme, isThanksgivingWeek } from '../brandArt'
@@ -20,7 +20,9 @@ const FILTERS = [
 
 export default function Home() {
   const nav = useNav()
-  const { state, dispatch, events, forYou, setForYou } = useStore()
+  const { state, dispatch, events, forYou, setForYou, showToast } = useStore()
+  const theme = currentTheme()
+  const effectsOn = state.effects !== false
   const now = useNow()
   const user = state.user
   // today's events stay until midnight, even after they end
@@ -50,10 +52,17 @@ export default function Home() {
 
   return (
     <div className="screen screen-wide home-screen">
-      <HolidayEffects on={state.effects !== false} />
+      <HolidayEffects on={effectsOn} />
       <header className="home-head">
         <Logo />
         <div className="head-actions">
+          {theme && (
+            <button className={`icon-btn fx-btn ${effectsOn ? 'on' : ''}`} aria-pressed={effectsOn}
+              aria-label={`${theme === 'christmas' ? 'Snow' : 'Falling leaves'} ${effectsOn ? 'on' : 'off'}`} title={`${theme === 'christmas' ? 'Snow' : 'Falling leaves'}: tap to turn ${effectsOn ? 'off' : 'on'}`}
+              onClick={() => { dispatch({ type: 'EFFECTS', value: !effectsOn }); showToast(`${theme === 'christmas' ? 'Snow' : 'Falling leaves'} ${effectsOn ? 'off' : 'on'}. Change it anytime with this button.`) }}>
+              {theme === 'christmas' ? <Snowflake size={19} /> : <Leaf size={19} />}
+            </button>
+          )}
           <button className="icon-btn head-fb" onClick={() => nav.push('help')} aria-label="How it works" title="How it works"><CircleHelp size={20} /></button>
           <button className="icon-btn head-fb" onClick={nav.feedback} aria-label="Give feedback" title="Give feedback"><MessageSquareHeart size={20} /></button>
           {user ? (
