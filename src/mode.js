@@ -1,11 +1,11 @@
-// Light / dark / auto look. "auto" follows the device.
+// Light / dark / auto look. Dark is the default. "auto" follows the device.
 import { useSyncExternalStore } from 'react'
 
 const KEY = 'common-ground-mode'
 const device = window.matchMedia('(prefers-color-scheme: dark)')
 const listeners = new Set()
-let choice = 'auto'
-try { choice = localStorage.getItem(KEY) || 'auto' } catch { /* storage off: just use auto */ }
+let choice = 'dark' // what new people see until they pick something
+try { choice = localStorage.getItem(KEY) || 'dark' } catch { /* storage off: just use dark */ }
 
 const isDark = () => (choice === 'auto' ? device.matches : choice === 'dark')
 
