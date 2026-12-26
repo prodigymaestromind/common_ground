@@ -857,3 +857,71 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 @media (max-height: 760px) and (max-width: 767px) { .floater-1 { display: none; } .floater-2 { display: flex; } }
 @media (max-height: 600px) and (max-width: 767px) { .floater-2 { display: none; } }
 .save.going { justify-content: center; gap: 0; } /* keep the check centered in its circle */
+
+/* v2.0.1: bigger welcome page + bigger desktop */
+.onboard-hero p { font-size: 17.5px; }
+.onboard-hero .small { font-size: 14px; }
+.hero-brand strong { font-size: 23px; }
+.hero-brand span { font-size: 15.5px; }
+@media (min-width: 768px) {
+  .onboard-hero > * { max-width: 660px; }
+  .onboard-hero h1 { font-size: 60px; }
+  .onboard-hero p { font-size: 20px; }
+  .onboard-hero .small { font-size: 15px; }
+  .onboard-hero .btn-lg { height: 62px; font-size: 19px; }
+  .onboard-hero .btn-ghost-light { font-size: 17px; height: 48px; }
+  .hero-brand strong { font-size: 28px; }
+  .hero-brand span { font-size: 18px; }
+  .hero-bridge { width: 210px; height: 210px; border-radius: 46px; }
+  .floater { font-size: 18px; padding: 13px 20px 13px 16px; border-radius: 18px; gap: 10px; }
+  .floater-icon { font-size: 24px; }
+}
+/* laptop: words on the left, big logo on the right */
+@media (min-width: 1024px) {
+  .onboard-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-content: center; justify-content: center; align-items: center; column-gap: 5vw; row-gap: 20px; padding: 32px max(5vw, calc((100vw - 1480px) / 2)); }
+  .onboard-hero > * { max-width: none; align-self: center; }
+  .hero-art { grid-column: 2; grid-row: 1 / span 6; height: min(600px, 74vh); min-height: 0; }
+  .onboard-hero > :not(.hero-art) { grid-column: 1; }
+  .onboard-hero h1 { font-size: clamp(56px, 5.4vw, 96px); line-height: 1.03; }
+  .onboard-hero p { font-size: clamp(19px, 1.45vw, 25px); max-width: 34em; }
+  .onboard-hero .btn-lg, .onboard-hero .btn-ghost-light, .onboard-hero .small { width: 100%; max-width: 480px; }
+  .onboard-hero .small { font-size: 15px; }
+  .hero-bridge { width: min(23vw, 44vh, 380px); height: min(23vw, 44vh, 380px); border-radius: 22%; }
+  .floater { font-size: clamp(17px, 1.3vw, 22px); }
+  .floater-0 { top: 4%; left: 4%; }
+  .floater-1 { top: 76%; right: 2%; }
+  .floater-2 { bottom: 0; left: 0; }
+}
+/* big monitors: use the space inside the app too */
+@media (min-width: 1400px) {
+  .phone.is-wide { grid-template-columns: 148px minmax(0, 1fr); }
+  .phone.is-wide.has-panel { grid-template-columns: 148px minmax(0, 1fr) min(540px, 36vw); }
+  .is-wide > .tabbar { padding: 22px 13px 16px; gap: 8px; }
+  .is-wide .side-logo .logo-img { width: 56px; height: 56px; }
+  .is-wide .tab { font-size: 16px; padding: 13px 4px; }
+  .is-wide .tab svg, .is-wide .side-links svg { width: 27px; height: 27px; }
+  .is-wide .tab-center .tab-label { font-size: 16px; }
+  .is-wide .side-links button { font-size: 14.5px; }
+  .screen-wide { max-width: 1560px; }
+  .is-wide main .screen:not(.screen-wide) { max-width: 860px; }
+  .greeting h1, .page-title { font-size: 46px; }
+  .is-wide .seg:not(.seg-sm) button { height: 44px; font-size: 16.5px; }
+  .board-count, .demo-note, .is-wide .chip { font-size: 16px; }
+  .is-wide .chip { height: 42px; padding: 0 18px; }
+  .search { height: 54px; }
+  .search input { font-size: 18px !important; }
+  .masonry, .masonry-col { gap: 18px; }
+  .pin-cover { height: 240px; }
+  .pin-cover.tall { height: 330px; }
+  .pin-shade { padding: 40px 15px 14px; gap: 4px; }
+  .pin-shade strong { font-size: 19px; }
+  .pin-shade span { font-size: 14.5px; }
+  .pin-badge { font-size: 13px; padding: 4px 11px; }
+  .pin-foot { padding: 11px 14px; }
+  .going { font-size: 15px; }
+  .event-title { font-size: 19px; }
+  .meta { font-size: 15px; }
+  .desc { font-size: 17px; }
+}
+/* short phones: keep the welcome text compact */
+@media (max-height: 760px) and (max-width: 767px) { .onboard-hero p { font-size: 16px; } }
