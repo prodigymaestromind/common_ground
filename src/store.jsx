@@ -1,14 +1,16 @@
 // App state: one reducer, saved in the browser (localStorage) so it survives a refresh.
-// There is no server yet, so everything here stays on this device.
+// Events come from the database (see eventsApi.js). Everything else here stays on this device.
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { EVENTS } from './data'
+import { loadEvents } from './eventsApi'
 import { studentById, withDemoPeople, demoReply, demoGroupReply, FIRST_JOINER } from './demo'
 import { withTimes, uid } from './utils'
 
 const KEY = 'common-ground-v2'
 
-// Real events with the demo people/counts attached (see demo.js).
-const BASE_EVENTS = withDemoPeople(EVENTS)
+// The saved copy of the real events, with the demo people/counts attached (see demo.js).
+// Shown first, and kept if the database can't be reached.
+const SAVED_EVENTS = withDemoPeople(EVENTS)
 
 const empty = {
   welcomed: false,
@@ -144,6 +146,8 @@ const Ctx = createContext(null)
 export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, load)
   const [toast, setToast] = useState(null)
+  // starts as the saved copy, then becomes the database events once they load
+  const [baseEvents, setBaseEvents] = useState(SAVED_EVENTS)
   // Explore remembers List/Map, the week tab, the search and the filters while the app is open,
   // so going back from an event doesn't lose your place
   const [explore, setExplore] = useState({ view: 'list', range: 'This week', q: '', quick: [], interest: null })
@@ -169,12 +173,17 @@ export function StoreProvider({ children }) {
     return () => clearInterval(t)
   }, [])
 
+  // Get the newest events from Supabase once, when the app opens
+  useEffect(() => {
+    loadEvents().then((list) => { if (list) setBaseEvents(withDemoPeople(list)) })
+  }, [])
+
   const later = (ms, fn) => timers.current.push(setTimeout(fn, ms))
   const add = useCallback((chatId, message) => dispatch({ type: 'ADD_MSG', chatId, message, active: activeChat.current === chatId }), [])
 
   // Real Sac State events + anything posted in the app on this device.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- "today" is there on purpose, to redo this at midnight
-  const events = useMemo(() => withTimes([...state.posted, ...BASE_EVENTS]), [state.posted, today])
+  const events = useMemo(() => withTimes([...state.posted, ...baseEvents]), [state.posted, baseEvents, today])
   const eventById = useMemo(() => Object.fromEntries(events.map((e) => [e.id, e])), [events])
 
   // showToast('Saved') or showToast('Maya blocked', { label: 'Undo', onClick: () => ... })

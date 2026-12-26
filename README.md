@@ -28,10 +28,12 @@ Our interviews with Sac State students turned up three things:
 - ✅ **Real:** the events, times, places and links (a snapshot of the Sac State calendar, Nov 2026), the map, directions, add-to-calendar, "fits my day", and the feedback form.
 - 🧪 **Demo:** the students you can meet, the "going" counts, and all chat replies, invite answers and "stay in touch" answers. The app marks these with a **Demo** tag.
 - 🧪 **Demo:** sign-in only checks that the email ends in @csus.edu. Nothing is verified or sent anywhere. To try it: your first name + **test@csus.edu**.
-- 🧪 **Demo:** there is no server yet. Accounts, RSVPs, chats and posted events are saved only in your browser, so other people can't see them.
-- Next step: real accounts, chat and invites (for example with Supabase).
+- 🧪 **Demo:** only the events are in the database. Accounts, RSVPs, chats and posted events are saved only in your browser, so other people can't see them.
+- Next step: real accounts, an "I'm going" counter and event chats, on Supabase.
 
 ## Code map
+- `src/winterBreak.js`: the dates for the winter break note. Change them once a year.
+- `src/eventsApi.js`: gets the events from the Supabase `events` table (view only). If it can't, the app keeps the saved copy in `src/realEvents.js`.
 - `src/realEvents.js`: the real Sac State events. Nothing made up lives here. Made by `scripts/update-events.mjs`, so don't edit it by hand.
 - **Refreshing the events:** download the calendar files into `events-feed/` (steps in `events-feed/README.md`), run `npm run events`, check the app, push. `scripts/curated.json` holds hand-written details for a few events.
 - `src/demo.js`: **everything** made up (sample students, counts, automatic replies, placeholder handles). This is the file real accounts will replace.

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CircleHelp, Compass, Leaf, Moon, Snowflake, Sun, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
 import { studentById } from '../demo'
-import { Avatar, Cover, GoingCount, HolidayEffects, LiveDot, Logo, SaveButton, SignInButton } from '../components'
+import { Avatar, Cover, GoingCount, HolidayEffects, LiveDot, Logo, SaveButton, SignInButton, WinterBreakNote } from '../components'
 import { currentTheme, isThanksgivingWeek } from '../brandArt'
 import { useNav } from '../nav'
 import { useNow } from '../hooks'
@@ -10,6 +10,7 @@ import { setMode, useIsDark } from '../mode'
 import { useStore } from '../store'
 import { APP_VERSION, CREDIT } from '../version'
 import { EVENTS_UPDATED } from '../realEvents'
+import { isWinterBreak } from '../winterBreak'
 import { dayBadge, dayLabel, endedWord, fmtTime, fullDate, isGone, isLive, isPast, weekBucket } from '../utils'
 
 const FILTERS = [
@@ -83,6 +84,9 @@ export default function Home() {
       <div className="greeting">
         <h1>{user ? `Discover, ${user.name}` : 'Discover'}</h1>
       </div>
+
+      {/* only shows during winter break */}
+      {isWinterBreak(now) && <WinterBreakNote />}
 
       {!state.tips.demoNote && (
         <div className="demo-note">

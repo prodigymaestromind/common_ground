@@ -107,6 +107,14 @@ export function FitBadge({ event, compact }) {
   )
 }
 
+// Winter break heads-up. Used on Home, Explore and event pages (dates are in winterBreak.js).
+// "one" is for an event's own page, so it says "This event" instead of "Some events".
+export function WinterBreakNote({ one }) {
+  return (
+    <div className="note break-note">❄️ <span><b>Winter break:</b> {one ? 'This event' : 'Some events'} may be canceled or closed. Check the official page before you go.</span></div>
+  )
+}
+
 export function LiveDot() {
   return <span className="live"><span className="live-dot" /> LIVE</span>
 }

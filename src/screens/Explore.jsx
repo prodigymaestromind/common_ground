@@ -2,10 +2,11 @@
 import { lazy, Suspense } from 'react'
 import { Search, List, Map as MapIcon } from 'lucide-react'
 import { INTERESTS } from '../data'
-import { Chip, EventCard, Empty } from '../components'
+import { Chip, EventCard, Empty, WinterBreakNote } from '../components'
 import { useNow } from '../hooks'
 import { useStore } from '../store'
 import { EVENTS_UPDATED } from '../realEvents'
+import { isWinterBreak } from '../winterBreak'
 import { isGone, dayLabel, fitCheck, fullDate, weekBucket } from '../utils'
 
 // The map library is big, so it only loads when someone opens the map.
@@ -62,6 +63,8 @@ export default function Explore() {
           <button className={view === 'map' ? 'on' : ''} onClick={() => setView('map')}><MapIcon size={15} /> Map</button>
         </div>
       </div>
+      {/* only shows during winter break */}
+      {isWinterBreak() && <WinterBreakNote />}
       <div className="seg">
         {RANGES.map((r) => (
           <button key={r} className={range === r ? 'on' : ''} onClick={() => setRange(r)}>{r}</button>

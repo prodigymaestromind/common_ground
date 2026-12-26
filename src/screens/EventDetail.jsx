@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Clock, MapPin, Monitor, DollarSign, Car, Users, Bookmark, BookmarkCheck, Check, ShieldCheck, MessageCircle, UserPlus, ExternalLink, Radio, Trash2, CalendarPlus, Navigation, ChevronRight } from 'lucide-react'
 import { interestById, MEET_SPOTS } from '../data'
 import { studentById } from '../demo'
-import { Avatar, Confirm, Cover, DemoTag, Empty, FitBadge, LiveDot, Sheet, SoloBadge, TopBar, WhereTag } from '../components'
+import { Avatar, Confirm, Cover, DemoTag, Empty, FitBadge, LiveDot, Sheet, SoloBadge, TopBar, WhereTag, WinterBreakNote } from '../components'
 import { useNav } from '../nav'
 import { useExplain, useGate } from '../hooks'
 import { PLACES } from '../places'
 import { useStore } from '../store'
+import { isWinterBreak } from '../winterBreak'
 import { costLabel, dayLabel, fullDate, fmtRange, runsLabel, endedWord, fmtTime, isLive, isPast, showGoing, companyText, soloText, COUNT_MIN, downloadIcs, googleCalUrl, appleMapsUrl, googleMapsUrl } from '../utils'
 
 export default function EventDetail({ id }) {
@@ -68,6 +69,8 @@ export default function EventDetail({ id }) {
 
       <div className="detail-body">
         <FitBadge event={e} />
+        {/* only on Sac State events that happen during the break */}
+        {!e.mine && !ended && isWinterBreak(e.startAt) && <WinterBreakNote one />}
         <ul className="info">
           <li><Clock size={18} /><div><strong>{live ? 'Happening now' : ended ? (endedWord(e) === 'Closed' ? 'Closed for today' : 'Ended today') : dayLabel(e.startAt)}</strong><span>{e.runs ? `${runsLabel(e)} · ${fmtRange(e)} each day` : `${fullDate(e.startAt)} · ${fmtRange(e)}`}</span></div></li>
           {e.online ? (

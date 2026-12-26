@@ -906,7 +906,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
   .is-wide main .screen:not(.screen-wide) { max-width: 860px; }
   .greeting h1, .page-title { font-size: 46px; }
   .is-wide .seg:not(.seg-sm) button { height: 44px; font-size: 16.5px; }
-  .board-count, .demo-note, .is-wide .chip { font-size: 16px; }
+  .board-count, .demo-note, .break-note, .is-wide .chip { font-size: 16px; }
   .is-wide .chip { height: 42px; padding: 0 18px; }
   .search { height: 54px; }
   .search input { font-size: 18px !important; }
