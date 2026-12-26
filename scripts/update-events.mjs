@@ -30,7 +30,7 @@ const decode = (s = '') => s
   .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))) // emoji like &#x1F680;
-const noTags = (s = '') => s.replace(/<br\s*\/?>|<\/p>|<\/li>|<\/h\d>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim()
+const noTags = (s = '') => s.replace(/<br\s*\/?>|<\/p>|<\/li>|<\/h\d>/gi, '\n').replace(/<[^>]+>/g, '').replace(/_{5,}\.?/g, '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim()
 
 function readFeed() {
   // Oldest download first, so when an event is in several files the newest download's copy wins
@@ -86,6 +86,7 @@ function skipReason(e, where) {
   if (/^eri\b|research and creative activity/i.test(e.title)) return 'staff and faculty'
   if (/economic forum|business resource|small business|smud spark/i.test(e.title)) return 'community business event'
   // alumni get-togethers are for alumni, but their online career talks are useful to students too
+  if (/you.?ve graduated/i.test(e.title)) return 'alumni only'
   if (/^alumni/i.test(e.category) && !where.online) return 'alumni only'
   return ''
 }

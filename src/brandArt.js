@@ -44,7 +44,7 @@ const water = (round) => `<path d="${round ? 'M0 100 H150 V118 Q150 150 118 150 
 export function bridgeSvg({ theme = null, round = true } = {}) {
   const christmas = theme === 'christmas'
   const fall = theme === 'thanksgiving'
-  const bg = christmas ? '#0a3d2b' : '#0b5a3e'
+  const bg = christmas ? '#1b2338' : '#243150'
   const tile = round ? `<rect width="150" height="150" rx="32" fill="${bg}"/>` : `<rect width="150" height="150" fill="${bg}"/>`
   const sky = christmas
     ? `<path d="M24 13 L26.6 20.4 L34.5 20.6 L28.2 25.4 L30.5 33 L24 28.5 L17.5 33 L19.8 25.4 L13.5 20.6 L21.4 20.4 Z" fill="${GOLD}"/>

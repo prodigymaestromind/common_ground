@@ -1,11 +1,12 @@
 // Home: a photo board of events. "Happening now" comes first.
 import { useEffect, useRef, useState } from 'react'
-import { CircleHelp, Compass, Leaf, Snowflake, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
+import { CircleHelp, Compass, Leaf, Moon, Snowflake, Sun, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
 import { studentById } from '../demo'
 import { Avatar, Cover, GoingCount, HolidayEffects, LiveDot, Logo, SaveButton, SignInButton } from '../components'
 import { currentTheme, isThanksgivingWeek } from '../brandArt'
 import { useNav } from '../nav'
 import { useNow } from '../hooks'
+import { setMode, useIsDark } from '../mode'
 import { useStore } from '../store'
 import { APP_VERSION, CREDIT } from '../version'
 import { EVENTS_UPDATED } from '../realEvents'
@@ -22,6 +23,7 @@ export default function Home() {
   const nav = useNav()
   const { state, dispatch, events, forYou, setForYou, showToast } = useStore()
   const theme = currentTheme()
+  const dark = useIsDark()
   const effectsOn = state.effects !== false
   const now = useNow()
   const user = state.user
@@ -30,7 +32,7 @@ export default function Home() {
   const mineOnly = forYou && likes.length > 0
   const upcoming = events.filter((e) => !isGone(e, now)).filter((e) => !mineOnly || e.mine || likes.includes(e.interest))
   const liveCount = upcoming.filter((e) => isLive(e, now)).length
-  const [filter, setFilter] = useState(liveCount ? 'now' : 'today')
+  const [filter, setFilter] = useState(liveCount ? 'now' : upcoming.some((e) => dayLabel(e.startAt) === 'Today') ? 'today' : 'all') // quiet day: show what's next instead of an empty screen
 
   const list = upcoming
     .filter((e) => {
@@ -63,11 +65,14 @@ export default function Home() {
               {theme === 'christmas' ? <Snowflake size={19} /> : <Leaf size={19} />}
             </button>
           )}
+          <button className="icon-btn mode-btn" onClick={() => setMode(dark ? 'light' : 'dark')} aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`} title={`Switch to ${dark ? 'light' : 'dark'} mode`}>
+            {dark ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
           <button className="icon-btn head-fb" onClick={() => nav.push('help')} aria-label="How it works" title="How it works"><CircleHelp size={20} /></button>
-          <button className="icon-btn head-fb" onClick={nav.feedback} aria-label="Give feedback" title="Give feedback"><MessageSquareHeart size={20} /></button>
+          <button className="icon-btn head-fb head-fb-msg" onClick={nav.feedback} aria-label="Give feedback" title="Give feedback"><MessageSquareHeart size={20} /></button>
           {user ? (
             <button className="avatar-btn" onClick={() => nav.push('profile')} aria-label="Profile">
-              <Avatar person={{ name: user.name, color: 'var(--green)' }} size={36} />
+              <Avatar person={{ name: user.name, color: 'var(--avatar)' }} size={36} />
             </button>
           ) : <SignInButton />}
         </div>

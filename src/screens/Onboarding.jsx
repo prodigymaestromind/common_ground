@@ -3,45 +3,47 @@
 import { useState } from 'react'
 import { Trash2, Plus, GraduationCap, Megaphone, FlaskConical } from 'lucide-react'
 import { INTERESTS } from '../data'
-import { Chip, Cover, Logo, TopBar } from '../components'
+import { bridgeDataUri, currentTheme } from '../brandArt'
+import { Chip, TopBar } from '../components'
 import { useNav } from '../nav'
 import { useStore } from '../store'
-import { uid, isPast } from '../utils'
+import { uid } from '../utils'
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
-// ----- First screen: look around first, sign in later -----
+// TEMPORARY: lets people in without an account until the real sign-in (back end) is ready.
+// Change to false to take every "Skip sign in" button away. The back end still has to do the real locking.
+const SKIP_SIGN_IN = true
+
+// The little floating bubbles on the welcome page
+const GREETINGS = [['👋', 'Hello!'], ['💛', 'Welcome'], ['🎓', 'Sac State events for students']]
+
+// ----- First screen: sign in (or skip it, for now) -----
 export function Welcome() {
   const nav = useNav()
-  const { dispatch, events } = useStore()
-  // the next three events coming up
-  const [floaters] = useState(() => events.filter((e) => !e.mine && !isPast(e)).sort((a, b) => a.startAt - b.startAt).slice(0, 3))
+  const { dispatch } = useStore()
 
   return (
     <div className="onboard">
       <div className="onboard-hero">
         <div className="hero-art" aria-hidden="true">
           <div className="hero-logo">
-            <svg viewBox="0 0 120 80" width="150" height="100">
-              <circle cx="46" cy="40" r="30" fill="none" stroke="#fff" strokeWidth="8" />
-              <circle cx="74" cy="40" r="30" fill="none" stroke="var(--gold)" strokeWidth="8" />
-            </svg>
+            <img src={bridgeDataUri({ theme: currentTheme() })} width={128} height={128} alt="" className="hero-bridge" />
           </div>
-          {floaters.map((e, i) => (
-            <div key={e.id} className={`floater floater-${i}`}>
-              <Cover event={e} className="floater-cover" small />
-              <span>{e.title}</span>
-            </div>
+          {GREETINGS.map(([icon, text], i) => (
+            <div key={text} className={`floater floater-${i}`}><span className="floater-icon">{icon}</span><span>{text}</span></div>
           ))}
         </div>
-        <Logo size={30} light />
+        <div className="hero-brand"><strong>Common Ground</strong><span>Made by Prodigy</span></div>
         <h1>Campus events.<br />People to go with.</h1>
         <p>Everything happening at Sac State in one place, plus a comfortable way to meet people, even if you show up alone.</p>
-        <button className="btn btn-gold btn-lg" onClick={() => { nav.tab('home'); dispatch({ type: 'WELCOMED' }) }}>Look around</button>
-        <button className="btn btn-ghost-light" onClick={() => { nav.tab('home'); dispatch({ type: 'WELCOMED' }); nav.push('signin', {}) }}>
-          I have an account · Sign in
-        </button>
-        <p className="small muted-light">No account needed · Demo preview with sample people</p>
+        <button className="btn btn-gold btn-lg" onClick={() => { nav.tab('home'); dispatch({ type: 'WELCOMED' }); nav.push('signin', {}) }}>Sign in</button>
+        {SKIP_SIGN_IN && (
+          <>
+            <button className="btn btn-ghost-light" onClick={() => { nav.tab('home'); dispatch({ type: 'WELCOMED' }) }}>Skip sign in for now</button>
+            <p className="small muted-light">Skipping is only here while we're testing · People shown are samples</p>
+          </>
+        )}
       </div>
     </div>
   )
@@ -86,7 +88,7 @@ export default function SignIn({ role: startRole, reason, then }) {
       {step === 0 && (
         <div className="onboard-step flat">
           <h2>How will you use it?</h2>
-          <p className="muted">You only need an account to meet people or post events. Browsing is always open.</p>
+          <p className="muted">Use your Sac State email to RSVP, meet people or post events.</p>
           <button className="card role" onClick={() => { setRole('student'); setStep(1) }}>
             <GraduationCap size={28} />
             <span><strong>I'm a student</strong><span>RSVP, find people to go with, chat</span></span>
@@ -132,6 +134,8 @@ export default function SignIn({ role: startRole, reason, then }) {
           )}
         </div>
       )}
+
+      {SKIP_SIGN_IN && step < 2 && <button className="btn btn-ghost" onClick={nav.pop}>Skip sign in for now</button>}
 
       {step === 2 && (
         <div className="onboard-step flat">

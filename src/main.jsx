@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { currentTheme } from './brandArt'
+import { applyMode } from './mode'
+
+applyMode()
 
 // Android Chrome: keep the "install" event so the app can show its own Install button later
 window.addEventListener('beforeinstallprompt', (e) => {

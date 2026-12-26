@@ -75,7 +75,7 @@ export function TopBar({ title, back = true, right }) {
 
 export function Avatar({ person, size = 40 }) {
   return (
-    <span className="avatar" style={{ width: size, height: size, background: person.color || 'var(--green)', fontSize: size * 0.42 }}>
+    <span className="avatar" style={{ width: size, height: size, background: person.color || 'var(--avatar)', fontSize: size * 0.42 }}>
       {initials(person.name)}
     </span>
   )
@@ -248,7 +248,7 @@ export function Confirm({ open, title, children, yes, danger, onYes, onClose }) 
 // Event picture: the event's own photo/flyer, or a colored tile with its icon.
 export function Cover({ event, className = '', small, children }) {
   // no known building (online, off campus): a plain green tile with no building name
-  const place = PLACES[event?.placeId] || { colors: ['#0b5a3e', '#1f7a55'], icon: '📅', short: event?.online ? 'Online' : event?.offCampus ? 'Off campus' : '' }
+  const place = PLACES[event?.placeId] || { colors: ['#2b3f68', '#466aa8'], icon: '📅', short: event?.online ? 'Online' : event?.offCampus ? 'Off campus' : '' }
   const src = event?.image
   const [failedSrc, setFailedSrc] = useState(null)
   const showPhoto = src && failedSrc !== src

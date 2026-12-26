@@ -161,15 +161,15 @@ function Shell() {
                 {TABS.map(({ id, label, Icon, center }) => (
                   <button key={id} className={`tab ${rootTab === id ? 'on' : ''} ${center ? 'tab-center' : ''}`} onClick={() => nav.tab(id)} aria-label={label}>
                     <span className="tab-icon"><Icon size={center ? 26 : 22} />{id === 'chats' && unread > 0 && <span className="dot">{unread}</span>}</span>
-                    <span className="tab-label">{center ? 'Post an event' : label}</span>
+                    <span className="tab-label">{label}</span>
                   </button>
                 ))}
                 <div className="side-links">
-                  <button onClick={() => nav.push('help')}><CircleHelp size={18} /> How it works</button>
-                  <button onClick={nav.feedback}><MessageSquareHeart size={18} /> Give feedback</button>
+                  <button onClick={() => nav.push('help')}><CircleHelp size={22} /> How it works</button>
+                  <button onClick={nav.feedback}><MessageSquareHeart size={22} /> Feedback</button>
                 </div>
                 <div className="side-foot">
-                  <span>Common Ground v{APP_VERSION}</span>
+                  <span>v{APP_VERSION}</span>
                   <span>{CREDIT}</span>
                 </div>
               </nav>

@@ -4,6 +4,7 @@ import { INTERESTS, CONTACT_TYPES } from '../data'
 import { studentById } from '../demo'
 import { Avatar, Chip, Confirm, TopBar } from '../components'
 import { useNav } from '../nav'
+import { setMode, useMode } from '../mode'
 import { useStore } from '../store'
 import { BusyEditor } from './Onboarding'
 import { APP_VERSION, CREDIT } from '../version'
@@ -11,6 +12,7 @@ import { APP_VERSION, CREDIT } from '../version'
 export default function Profile() {
   const nav = useNav()
   const { state, dispatch, showToast } = useStore()
+  const mode = useMode()
   const [ask, setAsk] = useState(null) // 'out' | 'reset'
   const u = state.user
   if (!u) return (
@@ -28,7 +30,7 @@ export default function Profile() {
     <div className="screen">
       <TopBar title="Profile" />
       <div className="profile-head">
-        <Avatar person={{ name: u.name, color: 'var(--green)' }} size={72} />
+        <Avatar person={{ name: u.name, color: 'var(--avatar)' }} size={72} />
         <h1>{u.name}</h1>
         <p className="muted">{u.email}{u.role === 'organizer' ? ` · Organizer · ${u.org}` : ''}</p>
         <p className="muted small"><FlaskConical size={14} /> Demo account. Your email isn't verified yet, and everything stays on this device.</p>
@@ -69,6 +71,11 @@ export default function Profile() {
       </div>
 
       <h2 className="section-title">Look</h2>
+      <div className="seg mode-pick" role="group" aria-label="Light or dark mode">
+        {[['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([id, label]) => (
+          <button key={id} className={mode === id ? 'on' : ''} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>
+        ))}
+      </div>
       <label className="toggle-row card">
         <div>
           <strong>Holiday effects</strong>
