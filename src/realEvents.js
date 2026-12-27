@@ -84,6 +84,7 @@ export const REAL_EVENTS = [
   "startAt": "2027-01-06T13:00:00-08:00",
   "endAt": "2027-01-06T15:00:00-08:00",
   "place": "Guy West Bridge",
+  "placeId": "bridge",
   "cost": 0,
   "desc": "Help keep the river clean and get some service hours at the same time! Join peak as we clean up our mile of the American River! We will meet at Guy West and spend time making our trail/river a bit more beautiful. Gloves and bags provided. Bring a group or just yourself and get some service hours!",
   "soloFriendly": false,

@@ -93,6 +93,7 @@ function skipReason(e, where) {
 
 // ---------- rules: where it is ----------
 const PLACE_WORDS = [
+  ['bridge', /guy west/i],
   ['capistrano', /capistrano|concert hall/i], ['shasta', /shasta|university theatre|playwrights/i], ['kadema', /kadema|witt gallery/i],
   ['well', /the well\b|@ the well|climbing wall|peak adventures|trinity & truckee/i], ['nest', /the nest|yosemite hall|colberg|hornet pavilion|hornet stadium/i],
   ['quad', /library quad|quad\b/i], ['library', /library|carlsen|airc|anthropology museum/i],

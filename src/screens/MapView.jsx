@@ -36,7 +36,7 @@ export default function CampusMap({ events, focus }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const key = events.map((e) => e.id).join(',')
+  const key = events.map((e) => `${e.id}:${e.placeId}`).join(',') // redraw if an event is added or moves
   useEffect(() => {
     layer.current.clearLayers()
     Object.entries(byPlace).forEach(([pid, list]) => {
