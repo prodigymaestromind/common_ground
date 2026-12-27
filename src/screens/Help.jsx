@@ -59,8 +59,9 @@ export default function Help() {
       <h2 className="section-title">What's real and what's a demo</h2>
       <ul className="privacy">
         <li><b>Real:</b> the events. They come from the Sac State events calendar (student events for about the next month), last updated {fullDate(`${EVENTS_UPDATED}T12:00:00`)}.</li>
-        <li><b>Demo:</b> the people, “going” counts and chat replies are samples, marked with a Demo tag.</li>
-        <li>Everything you do stays on this device. Nothing is sent anywhere yet.</li>
+        <li><b>Real:</b> the “going” counts. Tapping “I'm going” adds 1 using a random ID for this browser. Your name and email are not sent.</li>
+        <li><b>Demo:</b> the people and chat replies are samples, marked with a Demo tag.</li>
+        <li>Your saved events, profile and chats stay on this device.</li>
       </ul>
 
       <label className="toggle-row card">

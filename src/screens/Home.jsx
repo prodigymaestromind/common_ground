@@ -1,7 +1,6 @@
 // Home: a photo board of events. "Happening now" comes first.
 import { useEffect, useRef, useState } from 'react'
 import { CircleHelp, Compass, Leaf, Moon, Snowflake, Sun, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
-import { studentById } from '../demo'
 import { Avatar, Cover, GoingCount, HolidayEffects, LiveDot, Logo, SaveButton, SignInButton, WinterBreakNote } from '../components'
 import { currentTheme, isThanksgivingWeek } from '../brandArt'
 import { useNav } from '../nav'
@@ -91,7 +90,7 @@ export default function Home() {
       {!state.tips.demoNote && (
         <div className="demo-note">
           <FlaskConical size={18} />
-          <span><b>Demo preview.</b> The events are real Sac State events. The people, “going” counts and chats are samples for now.</span>
+          <span><b>Demo preview.</b> The events and “going” counts are real. The people and chats are samples for now.</span>
           <button className="icon-btn" onClick={() => dispatch({ type: 'TIP_SEEN', key: 'demoNote' })} aria-label="Hide this note"><X size={16} /></button>
         </div>
       )}
@@ -143,7 +142,6 @@ function BoardCard({ event, tall, now }) {
   const nav = useNav()
   const live = isLive(event, now)
   const ended = !live && isPast(event, now)
-  const faces = (event.open || []).slice(0, 2).map((s) => studentById[s])
   return (
     <div className={`pin ${ended ? 'ended' : ''}`}>
       <button className="pin-main" onClick={() => nav.push('event', { id: event.id })}>
@@ -161,7 +159,6 @@ function BoardCard({ event, tall, now }) {
       </button>
       <div className="pin-foot">
         <span className="pin-people">
-          <span className="faces">{faces.map((p) => <Avatar key={p.id} person={p} size={22} />)}</span>
           <GoingCount event={event} />
         </span>
         <SaveButton event={event} />

@@ -10,13 +10,8 @@
 // To change an event: Supabase > Table Editor > events. No push needed, just refresh the site.
 // ============================================================
 import { interestById } from './data'
+import { SUPABASE_URL, SUPABASE_KEY, WAIT_MS } from './supabase'
 
-// Both of these are PUBLIC on purpose. The database rules only let visitors VIEW events.
-// Never put a secret key (sb_secret_... or service_role) or the database password in this code.
-const SUPABASE_URL = 'https://qrttxgjpbypqvkvctzyy.supabase.co'
-const SUPABASE_KEY = 'sb_publishable_NUrqhY4_vt_ah9qP-YIt3w_DHaraVjM'
-
-const WAIT_MS = 8000 // stop waiting after 8 seconds
 const TWO_HOURS = 2 * 60 * 60 * 1000
 
 // The database keeps cost as text. The app wants the number 0 for free events (so they say "Free"),
@@ -34,6 +29,7 @@ function toEvent(row) {
   const interest = interestById[row.interest] ? row.interest : 'culture'
   return {
     id: row.source_id || `db-${row.id}`,
+    dbId: row.id, // the database's own number for this event (the going counter uses it)
     title: row.title,
     desc: row.description || 'See the official page for details.',
     more: row.more || undefined,

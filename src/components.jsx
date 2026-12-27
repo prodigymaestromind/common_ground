@@ -89,7 +89,7 @@ export function Chip({ active, onClick, children }) {
   )
 }
 
-// Marks anything that isn't real yet (sample people, sample counts, automatic chats).
+// Marks anything that isn't real yet (sample people, automatic chats).
 export function DemoTag({ children = 'Demo' }) {
   return <span className="demo-tag" title="Sample data for the demo. Not real yet.">{children}</span>
 }
@@ -128,13 +128,12 @@ export function WhereTag({ event }) {
 
 export const SoloBadge = () => <span className="pill pill-solo"><Sparkles size={12} /> Welcomes solo</span>
 
-// "39 going" (with a Demo tag when the number is a sample), or "New event" when it's hidden.
+// "39 going" (a real count from the database), or "New event" when it's hidden.
 export function GoingCount({ event }) {
   if (!showGoing(event)) return <span className="pill pill-new">New event</span>
   return (
     <span className="going">
       <Users size={13} /> {event.going} <span className="going-word">going</span>
-      {event.demo && <DemoTag />}
     </span>
   )
 }

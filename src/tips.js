@@ -5,10 +5,9 @@ export const TIPS = {
   count: {
     icon: '👥', title: 'How many are going',
     lines: [
-      'This number counts students who tapped “I\'m going” on Common Ground.',
-      'Small numbers can make an event look empty, so under 10 going it shows “New event” instead. Clubs can also hide the number completely.',
+      'This number counts everyone who tapped “I\'m going” on Common Ground. Nobody can see who.',
+      'Small numbers can make an event look empty, so under 3 going it shows “New event” instead. Clubs can also hide the number completely.',
     ],
-    demo: 'Demo: the numbers are sample counts for now.',
   },
   company: {
     icon: '👋', title: 'Open to company',

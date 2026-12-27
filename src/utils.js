@@ -71,7 +71,7 @@ export const fullDate = (d) => new Date(d).toLocaleDateString([], { weekday: 'sh
 // Going counts: hidden when the host turns them off, or automatically when
 // fewer than COUNT_MIN are going (a tiny number makes events look empty).
 // Students then see "New event". Hosts always see the real number.
-export const COUNT_MIN = 10
+export const COUNT_MIN = 3
 export const showGoing = (e) => typeof e.going === 'number' && !e.hideCount && e.going >= COUNT_MIN
 
 // "Open to company" wording that never says "0"

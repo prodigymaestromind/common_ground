@@ -78,6 +78,11 @@
 /* Phone edges: the status bar (clock, battery) at the top and the home bar at the bottom.
    When the app is opened from the Home Screen it can draw under them, so everything keeps clear of these. */
 :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px); }
+/* How far the bottom bar sits from the bottom of the screen.
+   Normal: 12px, or just above the phone's own bottom area if it has one. */
+:root { --bar-gap: max(12px, var(--sab)); }
+/* iPhone/iPad: Apple reserves more room (34px) than the swipe line needs, so sit 14px lower */
+@supports (-webkit-touch-callout: none) { :root { --bar-gap: max(12px, calc(var(--sab) - 14px)); } }
 /* The page itself never scrolls or bounces; each screen scrolls inside the app frame */
 html, body, #root { height: 100%; }
 html, body { overflow: hidden; overscroll-behavior: none; }
@@ -569,8 +574,7 @@ a.btn { text-decoration: none; }
 .pin-people { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
 .pin-foot .pill { white-space: nowrap; }
 /* narrow cards (phones): drop the faces so the count never runs into the save button */
-@container (max-width: 235px) { .pin-foot .faces { display: none; } }
-@container (max-width: 190px) { .pin-foot .going-word { display: none; } }
+@container (max-width: 125px) { .pin-foot .going-word { display: none; } }
 
 .map-loading { display: grid; place-items: center; color: var(--muted); font-size: 14px; }
 
@@ -806,7 +810,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 
 /* phone + iPad: the floating glass pill */
 .phone:not(.is-wide) > .tabbar {
-  position: absolute; z-index: 14; left: calc(12px + var(--sal)); right: calc(12px + var(--sar)); bottom: calc(12px + var(--sab));
+  position: absolute; z-index: 14; left: calc(12px + var(--sal)); right: calc(12px + var(--sar)); bottom: var(--bar-gap);
   max-width: 520px; margin: 0 auto; padding: 5px; gap: 2px; border-radius: 999px;
   background: var(--glass); border: 1.5px solid var(--glass-line); box-shadow: var(--shine), var(--lift);
   -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7);
@@ -815,8 +819,14 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .phone:not(.is-wide) .tab { height: 56px; justify-content: center; border-radius: 999px; padding: 0; transition: background 0.2s; }
 .phone:not(.is-wide) .tab.on:not(.tab-center) { background: var(--glass-on); color: var(--nav-on); font-weight: 700; }
 .phone:not(.is-wide) .tab-center .tab-icon { width: 46px; height: 46px; margin: 0; background: var(--gold); color: var(--on-gold); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
-.phone:not(.is-wide) .with-tabs .screen { padding-bottom: calc(104px + var(--sab)); }
-.fb-nudge { bottom: calc(92px + var(--sab)); }
+/* soft fade behind the bar, so event cards don't peek out below it */
+.phone:not(.is-wide):has(> .tabbar)::after {
+  content: ''; position: absolute; z-index: 13; left: 0; right: 0; bottom: 0; height: calc(var(--bar-gap) + 44px);
+  background: linear-gradient(to top, var(--bg) var(--bar-gap), transparent); pointer-events: none;
+}
+.phone:not(.is-wide) .with-tabs .screen { padding-bottom: calc(92px + var(--bar-gap)); }
+.fb-nudge { bottom: calc(80px + var(--bar-gap)); }
+.phone:not(.is-wide):has(> .tabbar) .toast { bottom: calc(80px + var(--bar-gap)); }
 
 @media (max-width: 480px) { .home-head .head-fb-msg { display: none; } } /* still linked at the bottom of Home and in Profile */
 

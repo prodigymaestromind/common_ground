@@ -85,8 +85,8 @@ export default function EventDetail({ id }) {
           <li><DollarSign size={18} /><div><strong>{costLabel(e.cost)}</strong>{!e.cost && <span>No ticket needed</span>}</div></li>
           {parking && <li><Car size={18} /><div><strong>Parking</strong><span>{parking}</span></div></li>}
           <li ref={countRow}><Users size={18} /><div>{e.mine || showsCount
-            ? <><strong>{e.going + (going && !e.mine ? 1 : 0)} going {e.demo && <DemoTag />}</strong><span>{e.online ? 'Online event' : companyText(people.length)}</span></>
-            : <><strong>{e.online ? 'Online event' : companyText(people.length)}</strong><span>New event · be one of the first to go</span></>}</div></li>
+            ? <><strong>{e.going} going</strong><span>{going ? 'Including you' : e.mine ? companyText(people.length) : 'Tapped “I\'m going” on Common Ground'}</span></>
+            : <><strong>{going ? 'You\'re one of the first going' : 'New event'}</strong><span>{going ? `The count shows once ${COUNT_MIN} people are going` : 'Be one of the first to go'}</span></>}</div></li>
         </ul>
         {e.soloFriendly && <div className="note">✨ <span><b>Welcomes people coming alone.</b> {e.source === 'Sac State Events' ? 'The organizers invite people to come meet others here, so it is a good one to go to on your own.' : 'The host will help solo arrivals meet others (a greeter, mixed tables or an icebreaker).'}</span></div>}
         {!ended && (
@@ -152,7 +152,7 @@ export default function EventDetail({ id }) {
                   <strong>I'm open to company</strong>
                   <span>Others going can see your first name + interests. Off by default.</span>
                 </div>
-                <input type="checkbox" className="switch" checked={open} onChange={(ev) => { const v = ev.target.checked; if (v) explain('company', () => dispatch({ type: 'COMPANY', eventId: e.id, value: true }), ev); else dispatch({ type: 'COMPANY', eventId: e.id, value: false }) }} />
+                <input type="checkbox" className="switch" checked={open} onChange={(ev) => { const v = ev.target.checked; if (v) explain('company', () => gate('student', () => dispatch({ type: 'COMPANY', eventId: e.id, value: true }), 'Sign in so people going can find you (you control what they see)'), ev); else dispatch({ type: 'COMPANY', eventId: e.id, value: false }) }} />
               </label>
               {!open && <p className="muted center small"><ShieldCheck size={14} /> Turn this on to see who else wants company. It works both ways.</p>}
               {open && (
@@ -197,7 +197,7 @@ export default function EventDetail({ id }) {
         <button className={`btn btn-outline ${rsvp === 'saved' ? 'on' : ''}`} disabled={going} title={going ? 'Already in your Plans because you\'re going' : undefined} onClick={() => setRsvp(rsvp === 'saved' ? null : 'saved')}>
           {rsvp === 'saved' ? <BookmarkCheck size={18} /> : <Bookmark size={18} />} {rsvp === 'saved' ? 'Saved' : 'Save'}
         </button>
-        <button className={`btn ${going ? 'btn-going' : 'btn-gold'} grow`} onClick={() => (going ? setRsvp(null) : gate('student', () => setRsvp('going'), 'Sign in so people going can find you (you control what they see)'))}>
+        <button className={`btn ${going ? 'btn-going' : 'btn-gold'} grow`} onClick={() => setRsvp(going ? null : 'going')}>
           {going ? <><Check size={18} /> Going · tap to undo</> : "I'm going"}
         </button>
       </div>}

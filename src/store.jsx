@@ -1,14 +1,15 @@
 // App state: one reducer, saved in the browser (localStorage) so it survives a refresh.
-// Events come from the database (see eventsApi.js). Everything else here stays on this device.
+// Events and "I'm going" counts are in the database (see eventsApi.js and goingApi.js). Everything else here stays on this device.
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { EVENTS } from './data'
 import { loadEvents } from './eventsApi'
+import { loadCounts, syncGoing } from './goingApi'
 import { studentById, withDemoPeople, demoReply, demoGroupReply, FIRST_JOINER } from './demo'
 import { withTimes, uid } from './utils'
 
 const KEY = 'common-ground-v2'
 
-// The saved copy of the real events, with the demo people/counts attached (see demo.js).
+// The saved copy of the real events, with the demo people attached (see demo.js).
 // Shown first, and kept if the database can't be reached.
 const SAVED_EVENTS = withDemoPeople(EVENTS)
 
@@ -148,6 +149,8 @@ export function StoreProvider({ children }) {
   const [toast, setToast] = useState(null)
   // starts as the saved copy, then becomes the database events once they load
   const [baseEvents, setBaseEvents] = useState(SAVED_EVENTS)
+  // real "going" totals: database event number -> how many (null until they load)
+  const [counts, setCounts] = useState(null)
   // Explore remembers List/Map, the week tab, the search and the filters while the app is open,
   // so going back from an event doesn't lose your place
   const [explore, setExplore] = useState({ view: 'list', range: 'This week', q: '', quick: [], interest: null })
@@ -176,14 +179,26 @@ export function StoreProvider({ children }) {
   // Get the newest events from Supabase once, when the app opens
   useEffect(() => {
     loadEvents().then((list) => { if (list) setBaseEvents(withDemoPeople(list)) })
+    // totals we already got back from a tap are newer, so they win
+    loadCounts().then((totals) => { if (totals) setCounts((c) => ({ ...totals, ...c })) })
   }, [])
+
+  // Tell the database when "I'm going" changes (a tap, an undo, or signing out)
+  useEffect(() => {
+    if (!baseEvents.some((e) => e.dbId)) return // database events haven't loaded
+    const going = baseEvents.filter((e) => e.dbId && state.rsvp[e.id] === 'going').map((e) => e.dbId)
+    syncGoing(going, (eventNumber, total) => setCounts((c) => ({ ...c, [eventNumber]: total })))
+  }, [baseEvents, state.rsvp])
 
   const later = (ms, fn) => timers.current.push(setTimeout(fn, ms))
   const add = useCallback((chatId, message) => dispatch({ type: 'ADD_MSG', chatId, message, active: activeChat.current === chatId }), [])
 
   // Real Sac State events + anything posted in the app on this device.
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- "today" is there on purpose, to redo this at midnight
-  const events = useMemo(() => withTimes([...state.posted, ...baseEvents]), [state.posted, baseEvents, today])
+  const events = useMemo(() => {
+    const withCounts = baseEvents.map((e) => (counts && e.dbId ? { ...e, going: counts[e.dbId] || 0 } : e))
+    return withTimes([...state.posted, ...withCounts])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- "today" is there on purpose, to redo this at midnight
+  }, [state.posted, baseEvents, counts, today])
   const eventById = useMemo(() => Object.fromEntries(events.map((e) => [e.id, e])), [events])
 
   // showToast('Saved') or showToast('Maya blocked', { label: 'Undo', onClick: () => ... })

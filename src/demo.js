@@ -1,7 +1,7 @@
 // ============================================================
 // DEMO ONLY. Everything in this file is made up:
 //   - the sample students
-//   - the "going" counts and who is "open to company" at each event
+//   - who is "open to company" at each event (the "going" counts are real, see goingApi.js)
 //   - the automatic chat replies and the placeholder social handles
 // The app labels all of it as "Demo". When real accounts and chat exist
 // (for example with Supabase), this is the file that gets replaced.
@@ -34,7 +34,7 @@ function hash(text) {
   return h
 }
 
-// Adds sample people and a sample "going" count to real events, and marks them demo: true.
+// Adds sample people to real events, and marks them demo: true.
 export function withDemoPeople(events) {
   return events.map((e) => {
     const h = hash(e.id)
@@ -45,7 +45,6 @@ export function withDemoPeople(events) {
     return {
       ...e,
       demo: true,
-      going: 12 + (h % 70),
       // online events have no meet-up, so nobody is "open to company" there
       open: e.online ? [] : pool.slice(0, 2 + (h % 2)),
       here: e.online ? [] : pool.slice(0, 2 + ((h >> 3) % 2)),
