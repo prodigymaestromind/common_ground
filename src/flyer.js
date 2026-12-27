@@ -1,12 +1,13 @@
 // Flyer scanning: reads text from a photo (OCR, runs in the browser)
 // and guesses the event details from it.
 
+import { APP_URL } from './appUrl'
 export async function readFlyer(file, onProgress) {
   const { createWorker } = await import('tesseract.js')
   // Default: tesseract loads its engine + English data from a CDN.
   // Set VITE_TESS_LOCAL=1 to load them from /public/tesseract instead (offline demos).
   const local = import.meta.env.VITE_TESS_LOCAL
-    ? { workerPath: `${import.meta.env.BASE_URL}tesseract/worker.min.js`, corePath: `${import.meta.env.BASE_URL}tesseract/`, langPath: `${import.meta.env.BASE_URL}tesseract/` }
+    ? { workerPath: `${APP_URL}tesseract/worker.min.js`, corePath: `${APP_URL}tesseract/`, langPath: `${APP_URL}tesseract/` }
     : {}
   const worker = await createWorker('eng', 1, {
     ...local,

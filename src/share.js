@@ -1,7 +1,6 @@
 // Share buttons: one event, or the whole app.
+import { APP_URL } from './appUrl'
 import { fmtTime, fullDate, runsLabel } from './utils'
-
-const APP_URL = `${window.location.origin}${import.meta.env.BASE_URL}`
 
 // A link that opens this exact event (App.jsx reads the ?event= part)
 export const eventLink = (id) => `${APP_URL}?event=${encodeURIComponent(id)}`

@@ -2,7 +2,7 @@
 
 **Campus events. People to go with.** Built for Capital Hacks 5.0 at Sacramento State.
 
-Live demo: https://prodigymaestromind.github.io/common_ground/ (works best on a phone)
+Live demo: https://commonground.madebyprodigy.com/ (works best on a phone)
 
 ## The problem
 Our interviews with Sac State students turned up three things:
@@ -33,6 +33,7 @@ Our interviews with Sac State students turned up three things:
 
 ## Code map
 - `src/winterBreak.js`: the dates for the winter break note. Change them once a year.
+- `src/appUrl.js`: works out the app's own address, so it runs at any address.
 - `src/time.js`: Sacramento time. The app always shows campus time, wherever the phone is.
 - `src/share.js`, `src/ShareApp.jsx`: the share buttons. A shared event link looks like `?event=ID`.
 - `src/supabase.js`: the database address and public key.

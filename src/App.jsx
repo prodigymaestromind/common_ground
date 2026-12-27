@@ -46,7 +46,7 @@ function useWide(min = 1024) {
   return wide
 }
 
-// Opened from a shared event link (…/common_ground/?event=t123)? This is that event's ID.
+// Opened from a shared event link (…/?event=t123)? This is that event's ID.
 // It's taken out of the address right away, so a refresh later goes to Home like normal.
 const sharedEvent = (() => {
   const url = new URL(window.location.href)

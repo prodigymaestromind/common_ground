@@ -4,5 +4,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/common_ground/',
+  // './' = look for files next to the page, so the app works at any address (see src/appUrl.js)
+  base: './',
 })
