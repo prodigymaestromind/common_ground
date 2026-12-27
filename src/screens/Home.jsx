@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CircleHelp, Compass, Leaf, Moon, Snowflake, Sun, FlaskConical, MessageSquareHeart, X } from 'lucide-react'
 import { Avatar, Cover, GoingCount, HolidayEffects, LiveDot, Logo, SaveButton, SignInButton, WinterBreakNote } from '../components'
+import { ShareAppButton } from '../ShareApp'
 import { currentTheme, isThanksgivingWeek } from '../brandArt'
 import { useNav } from '../nav'
 import { useNow } from '../hooks'
@@ -56,7 +57,7 @@ export default function Home() {
     <div className="screen screen-wide home-screen">
       <HolidayEffects on={effectsOn} />
       <header className="home-head">
-        <Logo />
+        <Logo credit />
         <div className="head-actions">
           {theme && (
             <button className={`icon-btn fx-btn ${effectsOn ? 'on' : ''}`} aria-pressed={effectsOn}
@@ -82,6 +83,7 @@ export default function Home() {
       )}
       <div className="greeting">
         <h1>{user ? `Discover, ${user.name}` : 'Discover'}</h1>
+        <ShareAppButton className="btn btn-sm btn-outline" />
       </div>
 
       {/* only shows during winter break */}

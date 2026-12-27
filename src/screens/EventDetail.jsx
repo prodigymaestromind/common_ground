@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Clock, MapPin, Monitor, DollarSign, Car, Users, Bookmark, BookmarkCheck, Check, ShieldCheck, MessageCircle, UserPlus, ExternalLink, Radio, Trash2, CalendarPlus, Navigation, ChevronRight } from 'lucide-react'
+import { Clock, MapPin, Monitor, DollarSign, Car, Users, Bookmark, BookmarkCheck, Check, ShieldCheck, MessageCircle, UserPlus, ExternalLink, Radio, Trash2, CalendarPlus, Navigation, ChevronRight, Share2 } from 'lucide-react'
 import { interestById, MEET_SPOTS } from '../data'
 import { studentById } from '../demo'
 import { Avatar, Confirm, Cover, DemoTag, Empty, FitBadge, LiveDot, Sheet, SoloBadge, TopBar, WhereTag, WinterBreakNote } from '../components'
@@ -7,12 +7,13 @@ import { useNav } from '../nav'
 import { useExplain, useGate } from '../hooks'
 import { PLACES } from '../places'
 import { useStore } from '../store'
+import { shareEvent } from '../share'
 import { isWinterBreak } from '../winterBreak'
-import { costLabel, dayLabel, fullDate, fmtRange, runsLabel, endedWord, fmtTime, isLive, isPast, showGoing, companyText, soloText, COUNT_MIN, downloadIcs, googleCalUrl, appleMapsUrl, googleMapsUrl } from '../utils'
+import { costLabel, dayLabel, fullDate, fmtRange, runsLabel, endedWord, fmtTime, isLive, isPast, showGoing, companyText, soloText, COUNT_MIN, downloadIcs, googleCalUrl, appleMapsUrl, googleMapsUrl, zoneNote } from '../utils'
 
 export default function EventDetail({ id }) {
   const nav = useNav()
-  const { state, dispatch, eventById, sendInvite, openDM, showToast } = useStore()
+  const { state, dispatch, eventById, loading, sendInvite, openDM, showToast } = useStore()
   const [inviteFor, setInviteFor] = useState(null)
   const [calOpen, setCalOpen] = useState(false)
   const [dirOpen, setDirOpen] = useState(false)
@@ -27,6 +28,8 @@ export default function EventDetail({ id }) {
   useEffect(() => {
     if (showsCount && !state.tips?.count) { const t = setTimeout(() => explain('count', null, countRow.current), 500); return () => clearTimeout(t) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  // opened from a shared link before the database answered
+  if (!e && loading) return <div className="screen"><TopBar title="Event" /><p className="muted center">Loading event…</p></div>
   if (!e) return (
     <div className="screen">
       <TopBar title="Event" />
@@ -72,7 +75,7 @@ export default function EventDetail({ id }) {
         {/* only on Sac State events that happen during the break */}
         {!e.mine && !ended && isWinterBreak(e.startAt) && <WinterBreakNote one />}
         <ul className="info">
-          <li><Clock size={18} /><div><strong>{live ? 'Happening now' : ended ? (endedWord(e) === 'Closed' ? 'Closed for today' : 'Ended today') : dayLabel(e.startAt)}</strong><span>{e.runs ? `${runsLabel(e)} · ${fmtRange(e)} each day` : `${fullDate(e.startAt)} · ${fmtRange(e)}`}</span></div></li>
+          <li><Clock size={18} /><div><strong>{live ? 'Happening now' : ended ? (endedWord(e) === 'Closed' ? 'Closed for today' : 'Ended today') : dayLabel(e.startAt)}</strong><span>{e.runs ? `${runsLabel(e)} · ${fmtRange(e)} each day` : `${fullDate(e.startAt)} · ${fmtRange(e)}`}{zoneNote(e)}</span></div></li>
           {e.online ? (
             <li><Monitor size={18} /><div><strong>Online</strong><span>The join link is on the official page below</span></div></li>
           ) : (
@@ -93,6 +96,8 @@ export default function EventDetail({ id }) {
           <div className="quick-actions">
             <button className="btn btn-outline" onClick={() => setCalOpen(true)}><CalendarPlus size={16} /> Add to calendar</button>
             {!e.online && <button className="btn btn-outline" onClick={() => setDirOpen(true)}><Navigation size={16} /> Directions</button>}
+            {/* events you posted are only on this device, so a link wouldn't work for anyone else */}
+            {!e.mine && <button className={`btn btn-outline ${e.online ? '' : 'wide'}`} onClick={async () => { if (await shareEvent(e) === 'copied') showToast('Link copied. Paste it to a friend ✓') }}><Share2 size={16} /> {e.online ? 'Share' : 'Share with a friend'}</button>}
           </div>
         )}
         <p className={`desc ${showAll ? 'desc-full' : ''}`}>{showAll && e.more ? e.more : e.desc}</p>

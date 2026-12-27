@@ -1,9 +1,10 @@
-// Time + "fits my day" helpers.
+// Time + "fits my day" helpers. Everything here uses campus time (see time.js).
+import { ZONE, campus, campusDate, startOfDay, phoneIsElsewhere } from './time'
 
 const MIN = 60 * 1000
 
-const startOfDay = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x }
-const sameClock = (day, clock) => { const x = new Date(day); x.setHours(clock.getHours(), clock.getMinutes(), 0, 0); return x }
+// That day, at the same clock time as "clock"
+const sameClock = (day, clock) => { const d = campus(day), c = campus(clock); return campusDate(d.year, d.month, d.day, c.hour, c.minute) }
 
 // Give every event real start/end Date objects.
 // An event that runs over several days (like a gallery show, Tue to Fri, 12 to 4pm) is open the
@@ -26,7 +27,7 @@ export function withTimes(events, now = Date.now()) {
 export function runsLabel(e) {
   if (!e.runs) return ''
   const days = Math.round((e.runs.to - e.runs.from) / 86400000)
-  const fmt = days < 7 ? { weekday: 'short' } : { month: 'short', day: 'numeric' }
+  const fmt = { timeZone: ZONE, ...(days < 7 ? { weekday: 'short' } : { month: 'short', day: 'numeric' }) }
   return `${e.runs.from.toLocaleDateString([], fmt)}–${e.runs.to.toLocaleDateString([], fmt)}`
 }
 
@@ -39,14 +40,10 @@ export const whenLabel = (e) => `${e.runs ? runsLabel(e) : dayLabel(e.startAt)} 
 export const isLive = (e, now = Date.now()) => !e.allDay && e.startAt <= now && e.endAt > now
 export const isPast = (e, now = Date.now()) => e.endAt <= now
 // Already over AND from an earlier day. Today's events stay listed until midnight (shown as "Ended").
-export const isGone = (e, now = Date.now()) => {
-  const midnight = new Date(now)
-  midnight.setHours(0, 0, 0, 0)
-  return e.endAt <= midnight
-}
+export const isGone = (e, now = Date.now()) => e.endAt <= startOfDay(now)
 
 export function fmtTime(d) {
-  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(' ', '').toLowerCase()
+  return d.toLocaleTimeString([], { timeZone: ZONE, hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(' ', '').toLowerCase()
 }
 
 export function fmtRange(e) {
@@ -55,18 +52,17 @@ export function fmtRange(e) {
 }
 
 export function dayLabel(d) {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const x = new Date(d)
-  x.setHours(0, 0, 0, 0)
-  const diff = Math.round((x - today) / (24 * 60 * MIN))
+  const x = startOfDay(d)
+  const diff = Math.round((x - startOfDay()) / (24 * 60 * MIN))
   if (diff === 0) return 'Today'
   if (diff === 1) return 'Tomorrow'
-  return x.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' })
+  return x.toLocaleDateString([], { timeZone: ZONE, weekday: 'long', month: 'short', day: 'numeric' })
 }
 
 // "Mon, Nov 9"
-export const fullDate = (d) => new Date(d).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })
+export const fullDate = (d) => new Date(d).toLocaleDateString([], { timeZone: ZONE, weekday: 'short', month: 'short', day: 'numeric' })
+// Added after the time when the phone is in another time zone, so nobody mixes them up
+export const zoneNote = (e) => (!e.allDay && phoneIsElsewhere(e.startAt) ? ' (Sacramento time)' : '')
 
 // Going counts: hidden when the host turns them off, or automatically when
 // fewer than COUNT_MIN are going (a tiny number makes events look empty).
@@ -81,7 +77,8 @@ export const soloText = (n) => (n === 0 ? 'Be the first in the solo group' : n =
 export const costLabel = (c) => (!c ? 'Free' : typeof c === 'string' ? c : `$${c}`)
 
 function minutesOfDay(d) {
-  return d.getHours() * 60 + d.getMinutes()
+  const c = campus(d)
+  return c.hour * 60 + c.minute
 }
 function toMin(hhmm) {
   const [h, m] = hhmm.split(':').map(Number)
@@ -89,16 +86,15 @@ function toMin(hhmm) {
 }
 function fmtHHMM(hhmm) {
   const [h, m] = hhmm.split(':').map(Number)
-  const d = new Date()
-  d.setHours(h, m)
-  return fmtTime(d)
+  const c = campus()
+  return fmtTime(campusDate(c.year, c.month, c.day, h, m))
 }
 
 // Compare an event against the student's busy blocks.
 // Returns { status: 'fits' | 'conflict' | 'unknown', note }
 export function fitCheck(event, busy = []) {
   if (!busy.length) return { status: 'unknown', note: 'Add your schedule to check' }
-  const day = event.startAt.getDay()
+  const day = campus(event.startAt).weekday
   const s = minutesOfDay(event.startAt)
   const e = minutesOfDay(event.endAt) || 24 * 60
   const todays = busy.filter((b) => b.days.includes(day))
@@ -114,19 +110,13 @@ export const initials = (name = '?') => name.trim().slice(0, 1).toUpperCase()
 export const uid = () => Math.random().toString(36).slice(2, 9)
 
 // Whole days from today (0 = today)
-export function daysFromToday(d) {
-  const a = new Date()
-  a.setHours(0, 0, 0, 0)
-  const b = new Date(d)
-  b.setHours(0, 0, 0, 0)
-  return Math.round((b - a) / 86400000)
-}
+export const daysFromToday = (d) => Math.round((startOfDay(d) - startOfDay()) / 86400000)
 
 // Weeks run Monday to Sunday. "This week" = today through this Sunday,
 // "Next week" = the Monday to Sunday after that, then "Later".
 export function weekBucket(d) {
   const n = daysFromToday(d)
-  const toSunday = (7 - new Date().getDay()) % 7 // days left until Sunday (0 on a Sunday)
+  const toSunday = (7 - campus().weekday) % 7 // days left until Sunday (0 on a Sunday)
   if (n <= toSunday) return 'This week'
   if (n <= toSunday + 7) return 'Next week'
   return 'Later'

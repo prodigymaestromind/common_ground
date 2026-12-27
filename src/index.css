@@ -517,6 +517,8 @@ h1, h2, h3, strong, p, span { overflow-wrap: anywhere; }
 .info-link > div { flex: 1; min-width: 0; }
 .info-link > svg:last-child { color: var(--muted); }
 .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* the third button gets its own row */
+.quick-actions .wide { grid-column: 1 / -1; }
 .quick-actions .btn { justify-content: center; font-size: 14px; padding-left: 8px; padding-right: 8px; }
 a.option { text-decoration: none; color: inherit; }
 .pin-marker.is-focus { background: var(--gold); transform: rotate(-45deg) scale(1.2); z-index: 5; }
@@ -652,6 +654,12 @@ a.btn { text-decoration: none; }
 
 /* version + credit */
 .side-foot, .side-feedback { display: none; }
+/* "Made by Prodigy" under the name at the top of Home */
+.logo-name { display: flex; flex-direction: column; line-height: 1.15; overflow-wrap: normal; }
+.logo-name small { overflow-wrap: normal; white-space: nowrap; }
+.logo-name small { font-size: 11px; font-weight: 600; letter-spacing: 0.01em; color: var(--gold-ink); }
+.greeting { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.greeting .btn { flex-shrink: 0; }
 .head-actions { display: flex; align-items: center; gap: 6px; }
 .head-fb { color: var(--green); }
 .version-tag { margin-top: 6px; font-size: 11px; color: var(--muted); text-align: center; letter-spacing: 0.02em; }
@@ -935,3 +943,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 }
 /* short phones: keep the welcome text compact */
 @media (max-height: 760px) and (max-width: 767px) { .onboard-hero p { font-size: 16px; } }
+
+/* very small phones: hide the ? at the top so the name fits (How it works is still at the bottom of Home) */
+@media (max-width: 350px) { .home-head .head-fb { display: none; } .home-head .logo { font-size: 15px; } }

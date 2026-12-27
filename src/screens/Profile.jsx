@@ -7,6 +7,7 @@ import { useNav } from '../nav'
 import { setMode, useMode } from '../mode'
 import { useStore } from '../store'
 import { BusyEditor } from './Onboarding'
+import { ShareAppButton } from '../ShareApp'
 import { APP_VERSION, CREDIT } from '../version'
 
 export default function Profile() {
@@ -21,6 +22,7 @@ export default function Profile() {
       <p className="muted center">You're browsing without an account.</p>
       <button className="btn btn-primary btn-lg" onClick={() => nav.push('signin', {})}>Sign in</button>
       <button className="btn btn-outline" onClick={() => nav.push('help')}><CircleHelp size={16} /> How it works</button>
+      <ShareAppButton />
     </div>
   )
   const update = (patch) => dispatch({ type: 'UPDATE_USER', patch })
@@ -107,6 +109,7 @@ export default function Profile() {
       )}
 
       <button className="btn btn-outline" onClick={() => nav.push('help')}><CircleHelp size={16} /> How it works</button>
+      <ShareAppButton />
       <button className="btn btn-outline" onClick={nav.feedback}><MessageSquareHeart size={16} /> Give feedback</button>
       <button className="btn btn-outline" onClick={() => setAsk('out')}><LogOut size={16} /> Sign out</button>
       <button className="btn btn-ghost danger" onClick={() => setAsk('reset')}>

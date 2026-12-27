@@ -10,11 +10,7 @@ import { useStore } from '../store'
 import { readFlyer, parseFlyer } from '../flyer'
 import { placeFromText } from '../places'
 import { uid, withTimes } from '../utils'
-
-const todayStr = () => {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
+import { fromForm, todayForForm } from '../time'
 
 export default function Post() {
   const nav = useNav()
@@ -26,7 +22,7 @@ export default function Post() {
   const [file, setFile] = useState(null)
   const [scan, setScan] = useState({ state: 'idle' }) // idle | reading | done | error
   const [f, setF] = useState({
-    title: '', host: state.user?.org || '', date: todayStr(), start: '18:00', end: '20:00',
+    title: '', host: state.user?.org || '', date: todayForForm(), start: '18:00', end: '20:00',
     place: '', cost: 0, interest: 'music', emoji: '🎤', desc: '', parking: '', soloFriendly: true, showCount: state.user?.showCounts !== false,
   })
   const set = (patch) => setF((x) => ({ ...x, ...patch }))
@@ -79,8 +75,8 @@ export default function Post() {
   }
 
   const build = () => {
-    const startAt = new Date(`${f.date}T${f.start}`)
-    let endAt = new Date(`${f.date}T${f.end}`)
+    const startAt = fromForm(f.date, f.start)
+    let endAt = fromForm(f.date, f.end)
     if (isNaN(startAt)) return null
     if (isNaN(endAt) || endAt <= startAt) endAt = new Date(startAt.getTime() + 2 * 3600000) // preview only: posting is stopped below
     return {
@@ -102,9 +98,9 @@ export default function Post() {
   if (!draft) problems.push('Pick a date and start time.')
   else {
     if (f.end <= f.start) problems.push('The end time has to be after the start time.')
-    else if (new Date(`${f.date}T${f.end}`) <= new Date()) problems.push('That date and time already passed. Pick a time that\'s still coming up.')
+    else if (fromForm(f.date, f.end) <= new Date()) problems.push('That date and time already passed. Pick a time that\'s still coming up.')
   }
-  const timeBad = !!draft && (f.end <= f.start || new Date(`${f.date}T${f.end}`) <= new Date())
+  const timeBad = !!draft && (f.end <= f.start || fromForm(f.date, f.end) <= new Date())
   const ok = problems.length === 0
 
   const publish = () => {
@@ -167,7 +163,7 @@ export default function Post() {
         <label className="field"><span>Event name</span><input value={f.title} onChange={(e) => set({ title: e.target.value })} placeholder="e.g. Taco Tuesday Mixer" /></label>
         <label className="field"><span>Club or host</span><input value={f.host} onChange={(e) => set({ host: e.target.value })} placeholder="e.g. ACM Sac State" /></label>
         <div className="row3">
-          <label className="field"><span>Date</span><input type="date" min={todayStr()} value={f.date} onChange={(e) => set({ date: e.target.value })} /></label>
+          <label className="field"><span>Date</span><input type="date" min={todayForForm()} value={f.date} onChange={(e) => set({ date: e.target.value })} /></label>
           <label className="field"><span>Start</span><input type="time" value={f.start} onChange={(e) => set({ start: e.target.value })} /></label>
           <label className="field"><span>End</span><input type="time" value={f.end} onChange={(e) => set({ end: e.target.value })} /></label>
         </div>

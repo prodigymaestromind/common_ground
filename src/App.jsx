@@ -46,6 +46,15 @@ function useWide(min = 1024) {
   return wide
 }
 
+// Opened from a shared event link (…/common_ground/?event=t123)? This is that event's ID.
+// It's taken out of the address right away, so a refresh later goes to Home like normal.
+const sharedEvent = (() => {
+  const url = new URL(window.location.href)
+  const id = url.searchParams.get('event')
+  if (id) { url.searchParams.delete('event'); window.history.replaceState(null, '', url) }
+  return id
+})()
+
 let nextId = 1
 const entry = (name, params = {}) => ({ id: nextId++, name, params })
 
@@ -56,7 +65,7 @@ function ScreenFor({ item }) {
 }
 
 function Shell() {
-  const { state, toast, hideToast } = useStore()
+  const { state, dispatch, toast, hideToast } = useStore()
   const installPrompt = useInstallPrompt()
   const [stack, setStack] = useState(() => [entry('home')])
   const [fbOpen, setFbOpen] = useState(false)
@@ -135,6 +144,15 @@ function Shell() {
     feedback: () => setFbOpen(true),
   }
 
+  // Shared link: skip the welcome page and open that event on top of Home
+  const linkOpened = useRef(false)
+  useEffect(() => {
+    if (!sharedEvent || linkOpened.current) return
+    linkOpened.current = true
+    dispatch({ type: 'WELCOMED' })
+    nav.push('event', { id: sharedEvent })
+  }) // the ref makes this run only once
+
   // Laptop: Esc closes the event side panel (unless a pop-up is open, which Esc closes first)
   useEffect(() => {
     if (!panel) return
@@ -153,7 +171,7 @@ function Shell() {
   return (
     <NavCtx.Provider value={nav}>
       <div className={`phone ${wide ? 'is-wide' : ''} ${panel ? 'has-panel' : ''}`}>
-        {!state.welcomed ? <Welcome /> : (
+        {!state.welcomed && !sharedEvent ? <Welcome /> : (
           <>
             {showTabs && (
               <nav className="tabbar" aria-label="Main">

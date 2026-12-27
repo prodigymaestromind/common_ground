@@ -13,7 +13,7 @@ import { fmtRange, costLabel, fitCheck, isLive, isPast, initials, showGoing, end
 // Easter egg: tap the logo and it says hi.
 // Each tap shows the next line. During a holiday the first one is festive.
 const HELLOS = ['Hello there 👋', "Stop poking the bridge 😤", "Okay okay, I'm awake", 'Go to an event, you\'ll thank me later', 'Made by Prodigy ✌️']
-export function Logo({ size = 30, light = false }) {
+export function Logo({ size = 30, light = false, credit = false }) {
   const [hello, setHello] = useState(null)
   const taps = useRef(0)
   const timer = useRef(null)
@@ -31,7 +31,7 @@ export function Logo({ size = 30, light = false }) {
       <button type="button" className="logo-btn" onClick={sayHi} aria-label="Common Ground logo">
         <img src={bridgeDataUri({ theme: currentTheme() })} width={size} height={size} alt="" className="logo-img" />
       </button>
-      <span>Common Ground</span>
+      <span className="logo-name">Common Ground{credit && <small>Made by Prodigy</small>}</span>
       {hello && <span key={hello} className="logo-hi" role="status">{hello}</span>}
     </span>
   )

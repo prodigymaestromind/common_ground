@@ -6,6 +6,7 @@ import { loadEvents } from './eventsApi'
 import { loadCounts, syncGoing } from './goingApi'
 import { studentById, withDemoPeople, demoReply, demoGroupReply, FIRST_JOINER } from './demo'
 import { withTimes, uid } from './utils'
+import { todayForForm } from './time'
 
 const KEY = 'common-ground-v2'
 
@@ -149,6 +150,7 @@ export function StoreProvider({ children }) {
   const [toast, setToast] = useState(null)
   // starts as the saved copy, then becomes the database events once they load
   const [baseEvents, setBaseEvents] = useState(SAVED_EVENTS)
+  const [loading, setLoading] = useState(true) // still waiting on the database?
   // real "going" totals: database event number -> how many (null until they load)
   const [counts, setCounts] = useState(null)
   // Explore remembers List/Map, the week tab, the search and the filters while the app is open,
@@ -156,8 +158,8 @@ export function StoreProvider({ children }) {
   const [explore, setExplore] = useState({ view: 'list', range: 'This week', q: '', quick: [], interest: null })
   // Home's "For you" switch (only events matching your interests)
   const [forYou, setForYou] = useState(false)
-  // changes at midnight, so multi-day events move on to the next day's hours
-  const [today, setToday] = useState(() => new Date().toDateString())
+  // changes at midnight on campus, so multi-day events move on to the next day's hours
+  const [today, setToday] = useState(() => todayForForm())
   const activeChat = useRef(null)
   const timers = useRef([])
   const toastTimer = useRef(null)
@@ -172,13 +174,13 @@ export function StoreProvider({ children }) {
   }, [state])
   useEffect(() => () => { timers.current.forEach(clearTimeout); clearTimeout(toastTimer.current) }, [])
   useEffect(() => {
-    const t = setInterval(() => setToday(new Date().toDateString()), 60000)
+    const t = setInterval(() => setToday(todayForForm()), 60000)
     return () => clearInterval(t)
   }, [])
 
   // Get the newest events from Supabase once, when the app opens
   useEffect(() => {
-    loadEvents().then((list) => { if (list) setBaseEvents(withDemoPeople(list)) })
+    loadEvents().then((list) => { if (list) setBaseEvents(withDemoPeople(list)); setLoading(false) })
     // totals we already got back from a tap are newer, so they win
     loadCounts().then((totals) => { if (totals) setCounts((c) => ({ ...totals, ...c })) })
   }, [])
@@ -268,7 +270,7 @@ export function StoreProvider({ children }) {
   }, [eventById, state.chats])
 
   const value = {
-    state, dispatch, events, eventById, toast, showToast, hideToast,
+    state, dispatch, events, eventById, loading, toast, showToast, hideToast,
     explore, setExplore, forYou, setForYou,
     openDM, sendText, sendInvite, joinGroup,
     setActiveChat: (id) => { activeChat.current = id },

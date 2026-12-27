@@ -33,6 +33,8 @@ Our interviews with Sac State students turned up three things:
 
 ## Code map
 - `src/winterBreak.js`: the dates for the winter break note. Change them once a year.
+- `src/time.js`: Sacramento time. The app always shows campus time, wherever the phone is.
+- `src/share.js`, `src/ShareApp.jsx`: the share buttons. A shared event link looks like `?event=ID`.
 - `src/supabase.js`: the database address and public key.
 - `src/goingApi.js`: the real "I'm going" counter. Counts browsers with a random ID, no names.
 - `src/eventsApi.js`: gets the events from the Supabase `events` table (view only). If it can't, the app keeps the saved copy in `src/realEvents.js`.
