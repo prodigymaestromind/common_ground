@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Clock, MapPin, Monitor, DollarSign, Car, Users, Bookmark, BookmarkCheck, Check, ShieldCheck, MessageCircle, UserPlus, ExternalLink, Radio, Trash2, CalendarPlus, Navigation, ChevronRight, Share2 } from 'lucide-react'
+import { Clock, MapPin, Monitor, DollarSign, Car, Users, Bookmark, BookmarkCheck, Check, ShieldCheck, MessageCircle, UserPlus, ExternalLink, Radio, Trash2, CalendarPlus, Navigation, ChevronRight } from 'lucide-react'
 import { interestById, MEET_SPOTS } from '../data'
 import { studentById } from '../demo'
 import { Avatar, Confirm, Cover, DemoTag, Empty, FitBadge, LiveDot, Sheet, SoloBadge, TopBar, WhereTag, WinterBreakNote } from '../components'
@@ -7,7 +7,7 @@ import { useNav } from '../nav'
 import { useExplain, useGate } from '../hooks'
 import { PLACES } from '../places'
 import { useStore } from '../store'
-import { shareEvent } from '../share'
+import { ShareEventButton } from '../ShareApp'
 import { isWinterBreak } from '../winterBreak'
 import { costLabel, dayLabel, fullDate, fmtRange, runsLabel, endedWord, fmtTime, isLive, isPast, showGoing, companyText, soloText, COUNT_MIN, downloadIcs, googleCalUrl, appleMapsUrl, googleMapsUrl, zoneNote } from '../utils'
 
@@ -97,7 +97,7 @@ export default function EventDetail({ id }) {
             <button className="btn btn-outline" onClick={() => setCalOpen(true)}><CalendarPlus size={16} /> Add to calendar</button>
             {!e.online && <button className="btn btn-outline" onClick={() => setDirOpen(true)}><Navigation size={16} /> Directions</button>}
             {/* events you posted are only on this device, so a link wouldn't work for anyone else */}
-            {!e.mine && <button className={`btn btn-outline ${e.online ? '' : 'wide'}`} onClick={async () => { if (await shareEvent(e) === 'copied') showToast('Link copied. Paste it to a friend ✓') }}><Share2 size={16} /> {e.online ? 'Share' : 'Share with a friend'}</button>}
+            {!e.mine && <ShareEventButton event={e} />}
           </div>
         )}
         <p className={`desc ${showAll ? 'desc-full' : ''}`}>{showAll && e.more ? e.more : e.desc}</p>

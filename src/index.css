@@ -518,6 +518,12 @@ h1, h2, h3, strong, p, span { overflow-wrap: anywhere; }
 .info-link > svg:last-child { color: var(--muted); }
 .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 /* the third button gets its own row */
+/* share buttons: "Link copied!" shows on top of the normal label */
+.share-link { position: relative; }
+.share-label, .share-done { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.share-done { position: absolute; inset: 0; }
+.share-link.copied { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.share-link.copied .share-label { visibility: hidden; }
 .quick-actions .wide { grid-column: 1 / -1; }
 .quick-actions .btn { justify-content: center; font-size: 14px; padding-left: 8px; padding-right: 8px; }
 a.option { text-decoration: none; color: inherit; }
